@@ -1,13 +1,21 @@
 import React, { Suspense } from 'react';
-const Puzzle = React.lazy(()=> import('./components/Puzzle/Puzzle'));
+import { ThemeProvider } from 'react-jss';
+import {Header} from './components/Header/Header';
+const Puzzle = React.lazy(() => import('./components/Puzzle/Puzzle'));
+
+
+const theme = {
+  colorPrimary: 'black'
+}
 
 function App() {
   return (
-    <div>
-      <Suspense fallback="Loading...">
-      <Puzzle puzzleId="1" />
+    <ThemeProvider theme={theme}>
+      <Header />
+      <Suspense fallback="Loading escaperoom">
+        <Puzzle />
       </Suspense>
-    </div>
+    </ThemeProvider>
   );
 }
 

@@ -12,6 +12,6 @@ export const fetchPuzzle = async (puzzleId: string) => {
 
 export const validatePuzzle = async (puzzleId: string, answer: string) => {
     if (answer === "test")
-        return true;
-    return false;
+        return {correct: true, nextId:"2"};
+    return {correct:false, nextId:""};
 }
