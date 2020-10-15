@@ -2,6 +2,13 @@ import React from 'react';
 import { createUseStyles } from 'react-jss';
 
 const useStyles = createUseStyles({
+    // '@font-face': [
+    //     {
+    //       fontFamily: 'MontserratRegular',
+    //       src: [
+    //         'url("https://static.talparadio.nl/fonts/montserrat/Montserrat-Regular.ttf")'
+    //       ]
+    //     }],
     header: {
         padding: {top: 10, left: 16, bottom: 10},
         background: '#f1f1f1',

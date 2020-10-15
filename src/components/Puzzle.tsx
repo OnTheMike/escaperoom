@@ -1,13 +1,23 @@
 import React, { useEffect } from 'react';
-import { fetchPuzzle, validatePuzzle } from '../../services/engine';
-import ReactMarkdown, * as markdown from 'react-markdown';
+import { fetchPuzzle, startGame, validatePuzzle } from '../services/engine';
+import ReactMarkdown from 'react-markdown';
 import { createUseStyles } from 'react-jss';
+import {PuzzleProps,AnswerType} from '../shared/interfaces';
 
-type PuzzleProps = {
-    puzzleId: string;
-    title?: string;
-    body?: string;
-}
+// type PuzzleProps = {
+//     puzzleId: string;
+//     title?: string;
+//     body?: string;
+//     answerType: AnswerType;
+// }
+
+// enum AnswerType {
+//     INPUT,
+//     NEXT,
+//     START,
+//     FINISH
+// }
+
 
 const useStyles = createUseStyles({
     content: {
@@ -33,9 +43,8 @@ padding: {top: 80, left:16}
   })
 
 const Puzzle = () => {
-    const defaultState: PuzzleProps = { puzzleId: "1", title: "", body: "" };
+    const defaultState: PuzzleProps = { puzzleId: "start", title: "", body: "",answerType: "" };
     const [puzzleLoading, setLoading] = React.useState(true);
-    const [error, setError] = React.useState('');
     const [puzzleData, setData] = React.useState(defaultState);
     const [answer, setAnswer] = React.useState('');
     const [answerState, setAnswerState] = React.useState('');
@@ -56,19 +65,33 @@ const Puzzle = () => {
 
     const checkAnswer = async () => {
         console.log(answer);
-        if (answer == '') {
+        if (answer === '') {
             setAnswerState("NONE");
             return;
         }
-        const result=await validatePuzzle(activePuzzleId, answer);
-        if(result.correct)
+        switch (puzzleData.answerType)
         {
-            setAnswerState('');
-            setAnswer('');
-            setActivePuzzleId(result.nextId);
+            case AnswerType.START:
+                //start the game (how to get initial id?)
+                //id="start"?
+                const startResult=await startGame();
+                //store the gameId
+
+                break;
+            default:
+                const result=await validatePuzzle(activePuzzleId, answer);
+                if(result.correct)
+                {
+                    //reset fields
+                    setAnswerState('');
+                    setAnswer('');
+                    setActivePuzzleId(result.nextId);
+                }
+                else
+                    setAnswerState("INCORRECT");
+                break;
         }
-        else
-            setAnswerState("INCORRECT");
+
     }
 
     // useEffect(() => {
@@ -87,17 +110,30 @@ const Puzzle = () => {
         return <span>puzzle wordt geladen</span>
     }
 
-    let answerField;
+    let answerResponse;
 
     switch (answerState) {
         case "NONE":
-            answerField = <h2>Vul een antwoord in</h2>;
+            answerResponse = <h2>Vul een antwoord in</h2>;
             break;
         case "CORRECT":
-            answerField = <h2>Ja, je antwoord is goed!</h2>;
+            answerResponse = <h2>Ja, je antwoord is goed!</h2>;
             break;
         case "INCORRECT":
-            answerField = <h2>Je antwoord is fout!</h2>;
+            answerResponse = <h2>Je antwoord is fout!</h2>;
+            break;
+    }
+
+    let answerField;
+    switch(puzzleData.answerType)
+    {
+        case AnswerType.START:
+            //calculate unique gameid
+            
+            answerField=<div><h3>Unieke gamecode</h3><input type=""></input><button>Start spel</button></div>
+            break;
+        default:
+            answerField=<div><input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => checkAnswer()}>Check</button></div>;
             break;
     }
 
@@ -105,8 +141,8 @@ const Puzzle = () => {
         <div className={classes.content}>
             <h1>{puzzleData.title}</h1>
             <div><ReactMarkdown source={puzzleData.body} /></div>
-            <input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => checkAnswer()}>Check</button>
             {answerField}
+            {answerResponse}
         </div>
     )
 }
