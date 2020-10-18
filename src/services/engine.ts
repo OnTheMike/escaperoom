@@ -10,8 +10,8 @@ import { AnswerType, PuzzleProps } from "../shared/interfaces";
 //     cache: new InMemoryCache()
 // });
 
-const VALIDATE_ANSWER = gql` mutation ValidateAnswer($gameId: String!,$puzzleId:String!,$participantId:String!,$answer:String!) {
-    validateAnswer(gameId: $gameId, participantId: $participantId, puzzleId: $puzzleId, answer: $answer)
+const VALIDATE_ANSWER = gql` mutation ValidateAnswer($gameId: String!,$puzzleId:String!,$playerId:String!,$answer:String!) {
+    validateAnswer(gameId: $gameId, playerId: $playerId, puzzleId: $puzzleId, answer: $answer)
         {
             correct
           nextPuzzleId
@@ -19,8 +19,8 @@ const VALIDATE_ANSWER = gql` mutation ValidateAnswer($gameId: String!,$puzzleId:
   }
 `;
 
-const START_GAME = gql` mutation StartGame($gameId: String!,$participantId:String!,$name:String) {
-    startGame(gameId: $gameId, participantId: $participantId, name: $name)
+const START_GAME = gql` mutation StartGame($gameId: String!,$playerId:String!,$name:String) {
+    startGame(gameId: $gameId, playerId: $playerId, name: $name)
         {
           nextPuzzleId
         }
@@ -51,10 +51,10 @@ export const useFetchPuzzle = async (puzzleId: string) => {
     }
     return response.data.puzzle;
 }
-export const startGame = async (participantId: string, name: string) => {
+export const startGame = async (playerId: string, name: string) => {
     console.log(JSON.stringify(startGame));
     const result = await client.mutate({
-        mutation: START_GAME, variables: { gameId: "rome", participantId: participantId, name: name }
+        mutation: START_GAME, variables: { gameId: "rome", playerId: playerId, name: name }
     });
 
     if (result.errors) {
@@ -64,13 +64,13 @@ export const startGame = async (participantId: string, name: string) => {
     return result.data?.startGame;
 }
 
-export const validatePuzzle = async (puzzleId: string, answer: string, participantId: string) => {
+export const validatePuzzle = async (puzzleId: string, answer: string, playerId: string) => {
 
 
     const result = await client.mutate({
         mutation: VALIDATE_ANSWER, variables: {
             gameId: "rome",
-            participantId: participantId,
+            playerId: playerId,
             puzzleId: puzzleId,
             answer: answer
         }

@@ -4,21 +4,6 @@ import ReactMarkdown from 'react-markdown';
 import { createUseStyles } from 'react-jss';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
 
-
-// type PuzzleProps = {
-//     puzzleId: string;
-//     title?: string;
-//     body?: string;
-//     answerType: AnswerType;
-// }
-
-// enum AnswerType {
-//     INPUT,
-//     NEXT,
-//     START,
-//     FINISH
-// }
-
 const useStyles = createUseStyles({
     content: {
         padding: { top: 80, left: 16 }
@@ -43,13 +28,13 @@ const useStyles = createUseStyles({
 })
 
 const Puzzle = () => {
-    const defaultState: PuzzleProps = { puzzleId: "start", title: "", body: "", answerType: "" };
+    const defaultState: PuzzleProps = { puzzleId: "intro", title: "", body: "", answerType: "" };
     const [puzzleLoading, setLoading] = React.useState(true);
     const [puzzleData, setData] = React.useState(defaultState);
     const [answer, setAnswer] = React.useState('');
     const [answerState, setAnswerState] = React.useState('');
     const [activePuzzleId, setActivePuzzleId] = React.useState(localStorage.getItem('activePuzzleId') || defaultState.puzzleId);
-    const [participantId, setParticipantId] = React.useState(localStorage.getItem('participantId') || "");
+    const [playerId, setplayerId] = React.useState(localStorage.getItem('playerId') || "");
 
     const classes = useStyles();
 
@@ -67,7 +52,7 @@ const Puzzle = () => {
     const startGame = async () => {
         //start the game
         console.log("Start the game");
-        const result=await engine.startGame(participantId,answer);
+        const result=await engine.startGame(playerId,answer);
 
         if(result&&result.nextPuzzleId)
         {
@@ -83,7 +68,7 @@ const Puzzle = () => {
             setAnswerState("NONE");
             return;
         }
-        const result = await engine.validatePuzzle(activePuzzleId, answer, participantId);
+        const result = await engine.validatePuzzle(activePuzzleId, answer, playerId);
         if (result&&result.correct) {
             //reset fields
             setAnswerState('');
@@ -94,17 +79,11 @@ const Puzzle = () => {
             setAnswerState("INCORRECT");
     }
 
-    // useEffect(() => {
-    //     (async () => {
-    //     if (answer == '')
-    //         return;
-
-    //     if (validatePuzzle(puzzleId, answer))
-    //         setAnswerState("CORRECT");
-    //     else
-    //         setAnswerState("INCORRECT");
-    //     })()
-    // }, [answer]);
+    const reset= () =>
+    {
+        setplayerId('');
+        setActivePuzzleId('intro');
+    }
 
     if (puzzleLoading) {
         return <span>puzzle wordt geladen</span>
@@ -126,9 +105,9 @@ const Puzzle = () => {
 
     let answerField;
     switch (puzzleData.answerType) {
-        case AnswerType.START:
+        case AnswerType.INTRO:
             //calculate unique gameid
-            if (participantId === "") {
+            if (playerId === "") {
                 let dt = new Date().getTime();
                 const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
                     var r = (dt + Math.random() * 16) % 16 | 0;
@@ -136,8 +115,8 @@ const Puzzle = () => {
                     return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
                 });
 
-                setParticipantId(uuid);
-                localStorage.setItem('participantId', uuid);
+                setplayerId(uuid);
+                localStorage.setItem('playerId', uuid);
             }
             answerField = <div>Kies een naam: <input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => startGame()}>Start spel</button></div>
             break;
@@ -152,6 +131,7 @@ const Puzzle = () => {
             <div><ReactMarkdown source={puzzleData.body} /></div>
             {answerField}
             {answerResponse}
+            <button onClick={() => reset()}>Reset</button>
         </div>
     )
 }
