@@ -10,9 +10,9 @@ const useStyles = createUseStyles({
     //       ]
     //     }],
     header: {
+      "background-image":"url(/images/header_bg.jpg)",
         padding: {top: 10, left: 16, bottom: 10},
-        background: '#f1f1f1',
-        color: 'black',
+        color: 'white',
         position: 'fixed',
         width: '100%'
       }

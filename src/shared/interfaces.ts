@@ -9,5 +9,6 @@ export enum AnswerType {
     INTRO="INTRO",
     NEXT="NEXT",
     START="START",
-    FINISH="FINISH"
+    FINISH="FINISH",
+    DEADEND="DEADEND"
 }

@@ -7,6 +7,9 @@ import { PuzzleProps, AnswerType } from '../shared/interfaces';
 const useStyles = createUseStyles({
     content: {
         padding: { top: 80, left: 16 }
+    },
+    answer: {
+        "border-style":"line"
     }
 
     //   /* Page content */
@@ -118,10 +121,13 @@ const Puzzle = () => {
                 setplayerId(uuid);
                 localStorage.setItem('playerId', uuid);
             }
-            answerField = <div>Kies een naam: <input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => startGame()}>Start spel</button></div>
+            answerField = <div className={classes.answer}>Kies een naam: <input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => startGame()}>Start spel</button></div>
+            break;
+        case AnswerType.DEADEND:
+            answerField = <div className={classes.answer}><button onClick={() => reset()}>Reset</button></div>
             break;
         default:
-            answerField = <div><input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => checkAnswer()}>Check</button></div>;
+            answerField = <div className={classes.answer}><input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => checkAnswer()}>Check</button></div>;
             break;
     }
 
@@ -131,7 +137,6 @@ const Puzzle = () => {
             <div><ReactMarkdown source={puzzleData.body} /></div>
             {answerField}
             {answerResponse}
-            <button onClick={() => reset()}>Reset</button>
         </div>
     )
 }

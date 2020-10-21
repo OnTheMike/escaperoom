@@ -47,7 +47,7 @@ export const useFetchPuzzle = async (puzzleId: string) => {
 
     console.log(JSON.stringify(response));
     if (response.errors || !response.data.puzzle) {
-        return { puzzleId: "-1", title: "Helaas", body: "Dood punt bereikt..." };
+        return { puzzleId: "-1", title: "Helaas", body: "Dood punt bereikt...",answerType:"DEADEND" };
     }
     return response.data.puzzle;
 }
