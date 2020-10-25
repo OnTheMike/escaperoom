@@ -1,7 +1,7 @@
 export interface PuzzleProps  {
     puzzleId: string;
     title?: string;
-    body?: string;
+    body?: string[];
     answerType: string;
 }
 

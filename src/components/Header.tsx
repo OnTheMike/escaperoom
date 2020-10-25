@@ -1,5 +1,6 @@
 import React from 'react';
 import { createUseStyles } from 'react-jss';
+import { Timer } from './Timer';
 
 const useStyles = createUseStyles({
     // '@font-face': [
@@ -11,11 +12,21 @@ const useStyles = createUseStyles({
     //     }],
     header: {
       "background-image":"url(/images/header_bg.jpg)",
-        padding: {top: 10, left: 16, bottom: 10},
+        //padding: {top: 10, left: 16, bottom: 10},
         color: 'white',
         position: 'fixed',
-        width: '100%'
-      }
+        width: '100%',
+        'z-index':1000
+      },
+    time: {
+      float:"right",
+      "padding-right":10
+    },
+    headerTitle: {
+      float:'left',
+      'padding-left':'10px'
+    }
+    
       
     //   /* Page content */
     //   .content {
@@ -39,7 +50,8 @@ export const Header = () => {
     const classes = useStyles();
     return (
         <div className={classes.header} id="myHeader">
-            <h2>De weg naar Rome</h2>
+            <h2 className={classes.headerTitle}>De weg naar Rome</h2>
+            <span className={classes.time}><Timer /></span>
         </div>
     )
 }

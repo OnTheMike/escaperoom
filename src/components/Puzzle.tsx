@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import * as engine from '../services/engine';
-import ReactMarkdown from 'react-markdown';
 import { createUseStyles } from 'react-jss';
+import {Text} from './Text';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
 
 const useStyles = createUseStyles({
@@ -31,7 +31,7 @@ const useStyles = createUseStyles({
 })
 
 const Puzzle = () => {
-    const defaultState: PuzzleProps = { puzzleId: "intro", title: "", body: "", answerType: "" };
+    const defaultState: PuzzleProps = { puzzleId: "intro", title: "", body: [""], answerType: "" };
     const [puzzleLoading, setLoading] = React.useState(true);
     const [puzzleData, setData] = React.useState(defaultState);
     const [answer, setAnswer] = React.useState('');
@@ -131,10 +131,12 @@ const Puzzle = () => {
             break;
     }
 
+    console.log(JSON.stringify(puzzleData.body));
+
     return (
         <div className={classes.content}>
             <h1>{puzzleData.title}</h1>
-            <div><ReactMarkdown source={puzzleData.body} /></div>
+            <div><Text source={puzzleData.body??[""]} /></div>
             {answerField}
             {answerResponse}
         </div>

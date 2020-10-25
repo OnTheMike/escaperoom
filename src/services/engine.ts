@@ -1,14 +1,4 @@
-import { ApolloClient, createHttpLink, gql, HttpLink, InMemoryCache } from "@apollo/client";
-import { AnswerType, PuzzleProps } from "../shared/interfaces";
-
-//const client = new ApolloClient({
-//     uri: "https://5c632nyibbbtrl52o2euamy2rq.appsync-api.eu-west-1.amazonaws.com/graphql",
-//     request:{
-//     headers: {
-//         'x-api-key': 'da2-m2iydcopuzffzpd5izlw4exh3e'
-//     }},
-//     cache: new InMemoryCache()
-// });
+import { ApolloClient, createHttpLink, gql, InMemoryCache } from "@apollo/client";
 
 const VALIDATE_ANSWER = gql` mutation ValidateAnswer($gameId: String!,$puzzleId:String!,$playerId:String!,$answer:String!) {
     validateAnswer(gameId: $gameId, playerId: $playerId, puzzleId: $puzzleId, answer: $answer)
@@ -31,6 +21,7 @@ const FETCH_PUZZLE=gql`query GetPuzzle($gameId: String!, $puzzleId: String!){
     puzzle(gameId: $gameId, puzzleId: $puzzleId) {
         title
         body
+        hints
         answerType
       }}`;
 
@@ -47,7 +38,7 @@ export const useFetchPuzzle = async (puzzleId: string) => {
 
     console.log(JSON.stringify(response));
     if (response.errors || !response.data.puzzle) {
-        return { puzzleId: "-1", title: "Helaas", body: "Dood punt bereikt...",answerType:"DEADEND" };
+        return { puzzleId: "-1", title: "Helaas", body: ["Dood punt bereikt..."],answerType:"DEADEND" };
     }
     return response.data.puzzle;
 }

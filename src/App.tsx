@@ -3,7 +3,6 @@ import { ThemeProvider } from 'react-jss';
 import {Header} from './components/Header';
 const Puzzle = React.lazy(() => import('./components/Puzzle'));
 
-
 const theme = {
   colorPrimary: 'black'
 }
