@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import * as engine from '../services/engine';
 import { createUseStyles } from 'react-jss';
 import {Text} from './Text';
+import {Hints} from './Hints';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
 
 const useStyles = createUseStyles({
@@ -11,27 +12,10 @@ const useStyles = createUseStyles({
     answer: {
         "border-style":"line"
     }
-
-    //   /* Page content */
-    //   .content {
-    //     padding: 16px;
-    //   }
-
-    //   /* The sticky class is added to the header with JS when it reaches its scroll position */
-    //   .sticky {
-    //     position: fixed;
-    //     top: 0;
-    //     width: 100%
-    //   }
-
-    //   /* Add some top padding to the page content to prevent sudden quick movement (as the header gets a new position at the top of the page (position:fixed and top:0) */
-    //   .sticky + .content {
-    //     padding-top: 102px;
-    //   }
 })
 
 const Puzzle = () => {
-    const defaultState: PuzzleProps = { puzzleId: "intro", title: "", body: [""], answerType: "" };
+    const defaultState: PuzzleProps = { puzzleId: "intro", title: "", body: [""], answerType: "", hints:[""] };
     const [puzzleLoading, setLoading] = React.useState(true);
     const [puzzleData, setData] = React.useState(defaultState);
     const [answer, setAnswer] = React.useState('');
@@ -139,6 +123,7 @@ const Puzzle = () => {
             <div><Text source={puzzleData.body??[""]} /></div>
             {answerField}
             {answerResponse}
+            <Hints source={puzzleData.hints??[""]} />
         </div>
     )
 }
