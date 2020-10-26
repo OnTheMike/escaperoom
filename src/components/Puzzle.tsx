@@ -50,8 +50,8 @@ const Puzzle = () => {
     }
 
     const checkAnswer = async () => {
-        console.log(answer);
-        if (answer === '') {
+        console.log(`answer: ${answer}`);
+        if ((answer === '')&&(puzzleData.answerType!==AnswerType.NEXT)) {
             setAnswerState("NONE");
             return;
         }
@@ -64,6 +64,11 @@ const Puzzle = () => {
         }
         else
             setAnswerState("INCORRECT");
+    }
+
+    const next =() =>
+    {
+        checkAnswer();
     }
 
     const reset= () =>
@@ -108,7 +113,10 @@ const Puzzle = () => {
             answerField = <div className={classes.answer}>Kies een naam: <input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => startGame()}>Start spel</button></div>
             break;
         case AnswerType.DEADEND:
-            answerField = <div className={classes.answer}><button onClick={() => reset()}>Reset</button></div>
+            answerField = <div className={classes.answer}><button onClick={reset}>Reset</button></div>
+            break;
+        case AnswerType.NEXT:
+            answerField = <div className={classes.answer}><button onClick={next}>Verder</button></div>
             break;
         default:
             answerField = <div className={classes.answer}><input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => checkAnswer()}>Check</button></div>;
