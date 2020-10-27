@@ -1,6 +1,5 @@
 import React from 'react';
 import { createUseStyles } from 'react-jss';
-import { Timer } from './Timer';
 
 const useStyles = createUseStyles({
     // '@font-face': [
@@ -51,7 +50,6 @@ export const Header = () => {
     return (
         <div className={classes.header} id="myHeader">
             <h2 className={classes.headerTitle}>De weg naar Rome</h2>
-            <span className={classes.time}><Timer /></span>
         </div>
     )
 }

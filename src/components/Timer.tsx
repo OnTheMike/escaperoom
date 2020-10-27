@@ -1,14 +1,11 @@
-import { throwServerError } from '@apollo/client';
-import { shouldWriteResult } from '@apollo/client/core/QueryInfo';
 import React, { useEffect } from 'react';
 import { createUseStyles } from 'react-jss';
-import { idText } from 'typescript';
 
 const useStyles = createUseStyles({
     timer:{
         top:20,
         "z-index":1000,
-        color:"white",
+        color:"black",
         "text-decoration":"none"
     }
 });
@@ -29,10 +26,12 @@ const rome = (num:number) => {
     return s;
 }
 
-export const Timer = () => {
-    const [time,setTime]=React.useState(Date.now() / 1000);
-    const [displayTime, setDisplayTime]=React.useState("");
+export const Timer = ({startSeconds}:{startSeconds:number}) => {
+    const [time,setTime]=React.useState(startSeconds);
     const [displayStyle,setDisplayStyle]=React.useState(TimeState.LATIN);
+
+    console.log(`timer-startSeconds: ${startSeconds}`);
+    //setTime(startSeconds);
 
     const switchDisplay = () =>
     {
@@ -41,15 +40,15 @@ export const Timer = () => {
         else
             setDisplayStyle(TimeState.ROMAN);
         console.log(displayStyle);
-        setDisplayTime(formatTime());
+        //setDisplayTime(formatTime());
     }
 
     useEffect(() => {
         const timer = setInterval(() => {
-          setDisplayTime(formatTime());
+          setTime(time+1);
         }, 1000);
         return () => clearInterval(timer);
-      });
+      },[time]);
 
       const classes=useStyles();
 
@@ -57,9 +56,8 @@ export const Timer = () => {
         if(localStorage.getItem("activePuzzleId")==="intro")
             return "";
 
-        const epoch=Date.now() / 1000;
-        const date=new Date(1970,0,1,0,0,epoch-time);
-
+        //const epoch=Date.now() / 1000;
+        const date=new Date(1970,0,1,0,0,time);
 
         if(displayStyle===TimeState.ROMAN)
         {
@@ -79,7 +77,7 @@ export const Timer = () => {
 
 
       return(
-          <a href="#" className={classes.timer} onClick={switchDisplay}>{displayTime}</a>
+          <a href="#" className={classes.timer} onClick={switchDisplay}>{formatTime()}</a>
       )
 
 }

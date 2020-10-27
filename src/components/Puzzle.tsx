@@ -4,6 +4,7 @@ import { createUseStyles } from 'react-jss';
 import {Text} from './Text';
 import {Hints} from './Hints';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
+import {Timer} from './Timer';
 
 const useStyles = createUseStyles({
     content: {
@@ -22,7 +23,8 @@ const Puzzle = () => {
     const [answerState, setAnswerState] = React.useState('');
     const [activePuzzleId, setActivePuzzleId] = React.useState(localStorage.getItem('activePuzzleId') || defaultState.puzzleId);
     const [playerId, setplayerId] = React.useState(localStorage.getItem('playerId') || "");
-
+    const [startSeconds, setStartSeconds]=React.useState(0
+        );
     const classes = useStyles();
 
     useEffect(() => {
@@ -55,6 +57,7 @@ const Puzzle = () => {
             setAnswerState("NONE");
             return;
         }
+
         const result = await engine.validatePuzzle(activePuzzleId, answer, playerId);
         if (result&&result.correct) {
             //reset fields
@@ -123,10 +126,11 @@ const Puzzle = () => {
             break;
     }
 
-    console.log(JSON.stringify(puzzleData.body));
+    //console.log(JSON.stringify(puzzleData.body));
 
     return (
         <div className={classes.content}>
+            <Timer startSeconds={startSeconds} />
             <h1>{puzzleData.title}</h1>
             <div><Text source={puzzleData.body??[""]} /></div>
             {answerField}

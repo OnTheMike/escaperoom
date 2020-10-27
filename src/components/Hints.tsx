@@ -25,7 +25,7 @@ export const Hints = ({ source }: HintsProps) => {
     return (
         <React.Fragment>
             {source.map((value, index) => {
-                return <div>
+                return <div key={index}>
                     <h2 className={classes.hint}>hint {index+1}</h2>
                     <div className={classes.collapsed}>
                     <Text source={[value]} />

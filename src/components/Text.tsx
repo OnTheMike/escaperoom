@@ -39,7 +39,7 @@ export const Text = ({ source }: TextProps) => {
     return <React.Fragment>
 
         {source.map((value, index) => {
-            return <ReactMarkdown renderers={renderers} source={value} />
+            return <ReactMarkdown key={index} renderers={renderers} source={value} />
         })}
     </React.Fragment>
 }
