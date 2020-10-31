@@ -6,7 +6,8 @@ const useStyles = createUseStyles({
         top:20,
         "z-index":1000,
         color:"black",
-        "text-decoration":"none"
+        "text-decoration":"none",
+        float:"right"
     }
 });
 
@@ -33,8 +34,9 @@ export const Timer = ({startSeconds}:{startSeconds:number}) => {
     console.log(`timer-startSeconds: ${startSeconds}`);
     //setTime(startSeconds);
 
-    const switchDisplay = () =>
+    const switchDisplay = (e:React.MouseEvent<HTMLElement>) =>
     {
+        e.preventDefault();
         if(displayStyle===TimeState.ROMAN)
             setDisplayStyle(TimeState.LATIN);
         else

@@ -1,3 +1,4 @@
+import { ENGINE_METHOD_ALL } from 'constants';
 import React, { useEffect } from 'react';
 import { createUseStyles } from 'react-jss';
 import { Text } from './Text'
@@ -7,28 +8,50 @@ type HintsProps =
         source: string[];
     }
 
-    const useStyles = createUseStyles({
-        collapsed: {
-            display:'none'
-        },
-        hint: {
-            color:"lightgrey"
-        }
+const useStyles = createUseStyles({
+    collapsed: {
+        display: 'none'
+    },
+    open: {
+        display: 'block'
+    },
+    openhint: {
+        color: "black",
+        "font-size": 12
+    },
+    closedhint:
+    {
+        color: "lightgrey",
+        "font-size": 12
+    }
 
-        
-    })
+})
 
 export const Hints = ({ source }: HintsProps) => {
-    const [openHintCounter,setOpenHintCounter]=React.useState(0);
-    const classes=useStyles();
+    const [openedHints, setOpenendHints] = React.useState(0);
+    const classes = useStyles();
+
+    const openHint = (event: React.MouseEvent<HTMLElement>) => {
+        event.preventDefault();
+        //TODO: register opening the hint
+        console.log(`openedHints=${openedHints}`);
+        if (event.currentTarget.dataset.key && (+event.currentTarget.dataset.key) - openedHints == 1) {
+            //TODO: register opening the hint
+            //engine.registerHint()
+            event.currentTarget.nextElementSibling!.className = classes.open;
+            event.currentTarget.className=classes.openhint;
+            setOpenendHints(openedHints + 1);
+        }
+    }
 
     return (
         <React.Fragment>
+            <span>Hints kunnen alleen op volgorde geopend worden</span>
             {source.map((value, index) => {
                 return <div key={index}>
-                    <h2 className={classes.hint}>hint {index+1}</h2>
+                    <h2 className={classes.closedhint} data-key={index + 1} onClick={openHint}>hint {index + 1}</h2>
                     <div className={classes.collapsed}>
-                    <Text source={[value]} />
+                        <Text source={[value]} />
                     </div>
                 </div>
             })}

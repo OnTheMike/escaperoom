@@ -9,7 +9,7 @@ const VALIDATE_ANSWER = gql` mutation ValidateAnswer($gameId: String!,$puzzleId:
   }
 `;
 
-const START_GAME = gql` mutation StartGame($gameId: String!,$playerId:String!,$name:String) {
+const START_GAME = gql`mutation StartGame($gameId: String!,$playerId:String!,$name:String) {
     startGame(gameId: $gameId, playerId: $playerId, name: $name)
         {
           nextPuzzleId
@@ -24,6 +24,11 @@ const FETCH_PUZZLE=gql`query GetPuzzle($gameId: String!, $puzzleId: String!){
         hints
         answerType
       }}`;
+
+const REGISTER_HINT=gql`mutation RegisterHint($gameId: String!,$playerId:String!) {
+    registerHint(gameId: $gameId, playerId: $playerId)
+  }
+`;
 
 const client = new ApolloClient({link: createHttpLink({
         uri: "https://5c632nyibbbtrl52o2euamy2rq.appsync-api.eu-west-1.amazonaws.com/graphql",
@@ -42,6 +47,7 @@ export const useFetchPuzzle = async (puzzleId: string) => {
     }
     return response.data.puzzle;
 }
+
 export const startGame = async (playerId: string, name: string) => {
     console.log(JSON.stringify(startGame));
     const result = await client.mutate({
@@ -53,6 +59,19 @@ export const startGame = async (playerId: string, name: string) => {
     }
 
     return result.data?.startGame;
+}
+
+export const registerHint = async (playerId: string) => {
+    console.log(JSON.stringify(startGame));
+    const result = await client.mutate({
+        mutation: REGISTER_HINT, variables: { gameId: "rome", playerId: playerId }
+    });
+
+    if (result.errors) {
+        console.log(result.errors);
+    }
+
+    return result.data?.registerHint;
 }
 
 export const validatePuzzle = async (puzzleId: string, answer: string, playerId: string) => {

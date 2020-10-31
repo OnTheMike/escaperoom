@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useContext, useEffect } from 'react';
 import * as engine from '../services/engine';
 import { createUseStyles } from 'react-jss';
 import {Text} from './Text';
 import {Hints} from './Hints';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
 import {Timer} from './Timer';
+import GameContext from '../GameContext';
 
 const useStyles = createUseStyles({
     content: {
@@ -23,9 +24,11 @@ const Puzzle = () => {
     const [answerState, setAnswerState] = React.useState('');
     const [activePuzzleId, setActivePuzzleId] = React.useState(localStorage.getItem('activePuzzleId') || defaultState.puzzleId);
     const [playerId, setplayerId] = React.useState(localStorage.getItem('playerId') || "");
-    const [startSeconds, setStartSeconds]=React.useState(0
-        );
+    const [startSeconds, setStartSeconds]=React.useState(0);
     const classes = useStyles();
+
+    const gameContext=useContext(GameContext);
+    console.log(`Context playerId: ${gameContext.playerId}`);
 
     useEffect(() => {
         (async () => {
@@ -130,7 +133,7 @@ const Puzzle = () => {
 
     return (
         <div className={classes.content}>
-            <Timer startSeconds={startSeconds} />
+            {puzzleData.answerType!=AnswerType.INTRO && <Timer startSeconds={startSeconds} />}
             <h1>{puzzleData.title}</h1>
             <div><Text source={puzzleData.body??[""]} /></div>
             {answerField}
