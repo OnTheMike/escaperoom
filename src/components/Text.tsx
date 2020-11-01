@@ -20,7 +20,7 @@ type TextProps =
         
     })
 
-export const Text = ({ source }: TextProps) => {
+export const Text = React.memo(({ source }: TextProps) => {
     const classes=useStyles();
     const renderers = {
         image: ({
@@ -42,4 +42,4 @@ export const Text = ({ source }: TextProps) => {
             return <ReactMarkdown key={index} renderers={renderers} source={value} />
         })}
     </React.Fragment>
-}
+});

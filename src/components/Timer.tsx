@@ -31,7 +31,7 @@ export const Timer = ({startSeconds}:{startSeconds:number}) => {
     const [time,setTime]=React.useState(startSeconds);
     const [displayStyle,setDisplayStyle]=React.useState(TimeState.LATIN);
 
-    console.log(`timer-startSeconds: ${startSeconds}`);
+    //console.log(`timer-startSeconds: ${startSeconds}`);
     //setTime(startSeconds);
 
     const switchDisplay = (e:React.MouseEvent<HTMLElement>) =>

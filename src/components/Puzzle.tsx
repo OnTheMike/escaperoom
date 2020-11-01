@@ -5,7 +5,7 @@ import {Text} from './Text';
 import {Hints} from './Hints';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
 import {Timer} from './Timer';
-import GameContext from '../GameContext';
+import {useGameContext} from '../GameContext';
 
 const useStyles = createUseStyles({
     content: {
@@ -26,12 +26,15 @@ const Puzzle = () => {
     const [playerId, setplayerId] = React.useState(localStorage.getItem('playerId') || "");
     const [startSeconds, setStartSeconds]=React.useState(0);
     const classes = useStyles();
+    const {state,dispatch}=useGameContext();
 
-    const gameContext=useContext(GameContext);
-    console.log(`Context playerId: ${gameContext.playerId}`);
+    // console.log(`Context playerId: ${gameContext.playerId}`);
+    console.log(state.playerId);
 
     useEffect(() => {
         (async () => {
+            dispatch({type:"setId",value:"12345"});
+    
             console.log(activePuzzleId);
             localStorage.setItem('activePuzzleId', activePuzzleId);
             setLoading(true);

@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 import { ThemeProvider } from 'react-jss';
 import { Header } from './components/Header';
-import GameContext from './GameContext';
+import { GameContextProvider } from './GameContext';
 const Puzzle = React.lazy(() => import('./components/Puzzle'));
 
 const theme = {
@@ -26,12 +26,12 @@ function App() {
 
   return (
     <ThemeProvider theme={theme}>
-      <GameContext.Provider value={{ playerId: getUUID(), activePuzzleId: "intro" }}>
         <Header />
         <Suspense fallback="Loading escaperoom">
-          <Puzzle />
+          <GameContextProvider>
+            <Puzzle />
+          </GameContextProvider>
         </Suspense>
-      </GameContext.Provider>
     </ThemeProvider>
   );
 }
