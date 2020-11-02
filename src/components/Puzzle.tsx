@@ -4,8 +4,9 @@ import { createUseStyles } from 'react-jss';
 import {Text} from './Text';
 import {Hints} from './Hints';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
-import {Timer} from './Timer';
 import {useGameContext} from '../GameContext';
+
+const Timer = React.lazy(() => import('./Timer'));
 
 const useStyles = createUseStyles({
     content: {
@@ -23,35 +24,29 @@ const Puzzle = () => {
     const [answer, setAnswer] = React.useState('');
     const [answerState, setAnswerState] = React.useState('');
     const [activePuzzleId, setActivePuzzleId] = React.useState(localStorage.getItem('activePuzzleId') || defaultState.puzzleId);
-    const [playerId, setplayerId] = React.useState(localStorage.getItem('playerId') || "");
+    //const [playerId, setplayerId] = React.useState(localStorage.getItem('playerId') || "");
     const [startSeconds, setStartSeconds]=React.useState(0);
     const classes = useStyles();
     const {state,dispatch}=useGameContext();
-
-    // console.log(`Context playerId: ${gameContext.playerId}`);
-    console.log(state.playerId);
+    const playerId=state.playerId;
 
     useEffect(() => {
         (async () => {
-            dispatch({type:"setId",value:"12345"});
-    
-            console.log(activePuzzleId);
-            localStorage.setItem('activePuzzleId', activePuzzleId);
             setLoading(true);
-            setData(await engine.useFetchPuzzle(activePuzzleId));
+            setData(await engine.useFetchPuzzle(state.activePuzzleId));
             setLoading(false);
             console.log("called when data changes");
         })()
-    }, [activePuzzleId]);
+    }, [state]);
 
     const startGame = async () => {
         //start the game
         console.log("Start the game");
-        const result=await engine.startGame(playerId,answer);
+        const result=await engine.startGame(state.playerId,answer);
 
         if(result&&result.nextPuzzleId)
         {
-            setActivePuzzleId(result.nextPuzzleId);
+            dispatch({type:'setActivePuzzleId',value:result.nextPuzzleId});
         }
         setAnswer('');
 
@@ -64,12 +59,12 @@ const Puzzle = () => {
             return;
         }
 
-        const result = await engine.validatePuzzle(activePuzzleId, answer, playerId);
+        const result = await engine.validatePuzzle(state.activePuzzleId, answer, state.playerId);
         if (result&&result.correct) {
             //reset fields
             setAnswerState('');
             setAnswer('');
-            setActivePuzzleId(result.nextPuzzleId);
+            dispatch({type:'setActivePuzzleId',value:result.nextPuzzleId});
         }
         else
             setAnswerState("INCORRECT");
@@ -82,8 +77,7 @@ const Puzzle = () => {
 
     const reset= () =>
     {
-        setplayerId('');
-        setActivePuzzleId('intro');
+        localStorage.removeItem('gameContext');
     }
 
     if (puzzleLoading) {
@@ -108,17 +102,6 @@ const Puzzle = () => {
     switch (puzzleData.answerType) {
         case AnswerType.INTRO:
             //calculate unique gameid
-            if (playerId === "") {
-                let dt = new Date().getTime();
-                const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-                    var r = (dt + Math.random() * 16) % 16 | 0;
-                    dt = Math.floor(dt / 16);
-                    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
-                });
-
-                setplayerId(uuid);
-                localStorage.setItem('playerId', uuid);
-            }
             answerField = <div className={classes.answer}>Kies een naam: <input value={answer} onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => startGame()}>Start spel</button></div>
             break;
         case AnswerType.DEADEND:

@@ -49,7 +49,6 @@ export const useFetchPuzzle = async (puzzleId: string) => {
 }
 
 export const startGame = async (playerId: string, name: string) => {
-    console.log(JSON.stringify(startGame));
     const result = await client.mutate({
         mutation: START_GAME, variables: { gameId: "rome", playerId: playerId, name: name }
     });

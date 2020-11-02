@@ -1,46 +1,73 @@
-import React, { createContext, Dispatch } from 'react';
+import React, { createContext, Dispatch, useEffect } from 'react';
 
 export type GameContextType = {
-    playerId: string,
-    activePuzzleId: string
+  playerId: string,
+  activePuzzleId: string,
+  openedHints: number
 }
 
-const initialState: GameContextType = {
-    activePuzzleId: "intro",
-    playerId: "1234"
+const getUUID = () => {
+  let dt = new Date().getTime();
+  const uuid = 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+    var r = (dt + Math.random() * 16) % 16 | 0;
+    dt = Math.floor(dt / 16);
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+
+  return uuid;
+}
+
+const initialState: GameContextType = JSON.parse(localStorage.getItem("gameContext") as string) || {
+  activePuzzleId: "intro",
+  playerId: getUUID(),
+  openedHints:0
 }
 
 interface Actions {
-    type: string;
-    value: any;
+  type: string;
+  value: any;
 }
 
 interface InitContextProps {
-    state: GameContextType;
-    dispatch: Dispatch<Actions>;
+  state: GameContextType;
+  dispatch: Dispatch<Actions>;
 }
 
 export const GameContext = createContext<InitContextProps>({} as InitContextProps);
 
 export const useGameContext = () => React.useContext(GameContext);
 
-export const GameContextProvider = ({ children }: {children:JSX.Element}) => {
-    const [state, dispatch] = React.useReducer(reducer, initialState);
-    
-    return (
-     <GameContext.Provider value={{state,dispatch}}> { children }</GameContext.Provider>
-    );
+export const GameContextProvider = ({ children }: { children: JSX.Element }) => {
+  const [state, dispatch] = React.useReducer(reducer, initialState);
+
+  useEffect(() => {
+    localStorage.setItem("gameContext", JSON.stringify(state));
+
+  }, [state]);
+
+  return (
+    <GameContext.Provider value={{ state, dispatch }}> { children}</GameContext.Provider>
+  );
 };
 
-const reducer = (state:GameContextType, action:Actions) => {
-    switch (action.type) {
-      case 'setId':
+const reducer = (state: GameContextType, action: Actions) => {
+  switch (action.type) {
+    case 'setId':
+      return {
+        ...state,
+        playerId: action.value
+      };
+    case 'setActivePuzzleId':
+      if (action.value != state.activePuzzleId)
         return {
           ...state,
-          playerId:action.value
-        };
-        
-      default:
+          activePuzzleId: action.value,
+          openedHints: 0
+        }
+      else
         return state;
-    }
-  };
+      break;
+    default:
+      return state;
+  }
+};

@@ -84,3 +84,4 @@ export const Timer = ({startSeconds}:{startSeconds:number}) => {
 
 }
 
+export default Timer;
