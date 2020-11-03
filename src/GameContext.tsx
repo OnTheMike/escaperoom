@@ -3,7 +3,8 @@ import React, { createContext, Dispatch, useEffect } from 'react';
 export type GameContextType = {
   playerId: string,
   activePuzzleId: string,
-  openedHints: number
+  openedHints: number,
+  elapsedTime: number
 }
 
 const getUUID = () => {
@@ -20,7 +21,8 @@ const getUUID = () => {
 const initialState: GameContextType = JSON.parse(localStorage.getItem("gameContext") as string) || {
   activePuzzleId: "intro",
   playerId: getUUID(),
-  openedHints:0
+  openedHints:0,
+  elapsedTime: 0
 }
 
 interface Actions {
@@ -67,6 +69,18 @@ const reducer = (state: GameContextType, action: Actions) => {
       else
         return state;
       break;
+    case 'setOpenedHints':
+        return {
+          ...state,
+          openedHints: action.value
+        }
+    break;
+    case 'setElapsedTime':
+      return {
+        ...state,
+        elapsedTime: action.value
+      }
+  break;
     default:
       return state;
   }

@@ -1,10 +1,10 @@
 import React, { useContext, useEffect } from 'react';
 import * as engine from '../services/engine';
 import { createUseStyles } from 'react-jss';
-import {Text} from './Text';
-import {Hints} from './Hints';
+import { Text } from './Text';
+import { Hints } from './Hints';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
-import {useGameContext} from '../GameContext';
+import { useGameContext } from '../GameContext';
 
 const Timer = React.lazy(() => import('./Timer'));
 
@@ -13,40 +13,42 @@ const useStyles = createUseStyles({
         padding: { top: 80, left: 16 }
     },
     answer: {
-        "border-style":"line"
+        "border-style": "line"
     }
 })
 
 const Puzzle = () => {
-    const defaultState: PuzzleProps = { puzzleId: "intro", title: "", body: [""], answerType: "", hints:[""] };
+    const defaultState: PuzzleProps = { puzzleId: "", title: "", body: [""], answerType: "", hints: [""] };
     const [puzzleLoading, setLoading] = React.useState(true);
     const [puzzleData, setData] = React.useState(defaultState);
     const [answer, setAnswer] = React.useState('');
     const [answerState, setAnswerState] = React.useState('');
     const [activePuzzleId, setActivePuzzleId] = React.useState(localStorage.getItem('activePuzzleId') || defaultState.puzzleId);
     //const [playerId, setplayerId] = React.useState(localStorage.getItem('playerId') || "");
-    const [startSeconds, setStartSeconds]=React.useState(0);
+    const [startSeconds, setStartSeconds] = React.useState(0);
     const classes = useStyles();
-    const {state,dispatch}=useGameContext();
-    const playerId=state.playerId;
+    const { state, dispatch } = useGameContext();
+    const playerId = state.playerId;
 
     useEffect(() => {
         (async () => {
-            setLoading(true);
-            setData(await engine.useFetchPuzzle(state.activePuzzleId));
-            setLoading(false);
-            console.log("called when data changes");
+            console.log(`${state.activePuzzleId}!=${puzzleData.puzzleId}`);
+            if (state.activePuzzleId != puzzleData.puzzleId) {
+                setLoading(true);
+                setData(await engine.useFetchPuzzle(state.activePuzzleId));
+                setLoading(false);
+                console.log("called when data changes");
+            }
         })()
     }, [state]);
 
     const startGame = async () => {
         //start the game
         console.log("Start the game");
-        const result=await engine.startGame(state.playerId,answer);
+        const result = await engine.startGame(state.playerId, answer);
 
-        if(result&&result.nextPuzzleId)
-        {
-            dispatch({type:'setActivePuzzleId',value:result.nextPuzzleId});
+        if (result && result.nextPuzzleId) {
+            dispatch({ type: 'setActivePuzzleId', value: result.nextPuzzleId });
         }
         setAnswer('');
 
@@ -54,29 +56,32 @@ const Puzzle = () => {
 
     const checkAnswer = async () => {
         console.log(`answer: ${answer}`);
-        if ((answer === '')&&(puzzleData.answerType!==AnswerType.NEXT)) {
+        if ((answer === '') && (puzzleData.answerType !== AnswerType.NEXT)) {
             setAnswerState("NONE");
             return;
         }
 
         const result = await engine.validatePuzzle(state.activePuzzleId, answer, state.playerId);
-        if (result&&result.correct) {
+
+        console.log(JSON.stringify(result));
+        if (result && result.elapsedTime)
+            dispatch({ type: 'setElapsedTime', value: result.elapsedTime });
+
+        if (result && result.correct) {
             //reset fields
             setAnswerState('');
             setAnswer('');
-            dispatch({type:'setActivePuzzleId',value:result.nextPuzzleId});
+            dispatch({ type: 'setActivePuzzleId', value: result.nextPuzzleId });
         }
         else
             setAnswerState("INCORRECT");
     }
 
-    const next =() =>
-    {
+    const next = () => {
         checkAnswer();
     }
 
-    const reset= () =>
-    {
+    const reset = () => {
         localStorage.removeItem('gameContext');
     }
 
@@ -119,12 +124,12 @@ const Puzzle = () => {
 
     return (
         <div className={classes.content}>
-            {puzzleData.answerType!=AnswerType.INTRO && <Timer startSeconds={startSeconds} />}
+            {puzzleData.answerType != AnswerType.INTRO && <Timer startSeconds={state.elapsedTime} />}
             <h1>{puzzleData.title}</h1>
-            <div><Text source={puzzleData.body??[""]} /></div>
+            <div><Text source={puzzleData.body ?? [""]} /></div>
             {answerField}
             {answerResponse}
-            <Hints source={puzzleData.hints??[""]} />
+            <Hints source={puzzleData.hints ?? [""]} />
         </div>
     )
 }

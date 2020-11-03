@@ -4,7 +4,8 @@ const VALIDATE_ANSWER = gql` mutation ValidateAnswer($gameId: String!,$puzzleId:
     validateAnswer(gameId: $gameId, playerId: $playerId, puzzleId: $puzzleId, answer: $answer)
         {
             correct
-          nextPuzzleId
+            nextPuzzleId
+            elapsedTime
         }
   }
 `;
@@ -19,6 +20,7 @@ const START_GAME = gql`mutation StartGame($gameId: String!,$playerId:String!,$na
 
 const FETCH_PUZZLE=gql`query GetPuzzle($gameId: String!, $puzzleId: String!){
     puzzle(gameId: $gameId, puzzleId: $puzzleId) {
+        puzzleId
         title
         body
         hints

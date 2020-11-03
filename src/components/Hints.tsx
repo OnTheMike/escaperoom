@@ -32,20 +32,18 @@ const useStyles = createUseStyles({
 export const Hints = ({ source }: HintsProps) => {
     const [openedHints, setOpenendHints] = React.useState(0);
     const classes = useStyles();
-    const {state}=useGameContext();
+    const {state, dispatch}=useGameContext();
 
     const openHint = (event: React.MouseEvent<HTMLElement>) => {
         event.preventDefault();
 
-
-        //TODO: register opening the hint
-        console.log(`openedHints=${openedHints}`);
+        //only open the hint if the previous one is already opened
         if (event.currentTarget.dataset.key && (+event.currentTarget.dataset.key) - openedHints == 1) {
             //TODO: register opening the hint
             engine.registerHint(state.playerId);
+            dispatch({type:'',value:state.openedHints+1});
             event.currentTarget.nextElementSibling!.className = classes.open;
             event.currentTarget.className=classes.openhint;
-            setOpenendHints(openedHints + 1);
         }
     }
 
@@ -54,8 +52,8 @@ export const Hints = ({ source }: HintsProps) => {
             {source.length>0&&<span>Hints kunnen alleen op volgorde geopend worden</span>}
             {source.map((value, index) => {
                 return <div key={index}>
-                    <h2 className={classes.closedhint} data-key={index + 1} onClick={openHint}>hint {index + 1}</h2>
-                    <div className={classes.collapsed}>
+                    <h2 className={index<state.openedHints?classes.openhint:classes.closedhint} data-key={index + 1} onClick={openHint}>hint {index + 1}</h2>
+                    <div className={index<state.openedHints?classes.open:classes.collapsed}>
                         <Text source={[value]} />
                     </div>
                 </div>
