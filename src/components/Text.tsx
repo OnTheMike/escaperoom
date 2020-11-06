@@ -43,3 +43,5 @@ export const Text = React.memo(({ source }: TextProps) => {
         })}
     </React.Fragment>
 });
+
+export default Text;

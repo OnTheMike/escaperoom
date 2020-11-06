@@ -21,7 +21,7 @@ const getUUID = () => {
 const initialState: GameContextType = JSON.parse(localStorage.getItem("gameContext") as string) || {
   activePuzzleId: "intro",
   playerId: getUUID(),
-  openedHints:0,
+  openedHints: 0,
   elapsedTime: 0
 }
 
@@ -70,18 +70,27 @@ const reducer = (state: GameContextType, action: Actions) => {
         return state;
       break;
     case 'setOpenedHints':
-        return {
-          ...state,
-          openedHints: action.value
-        }
-    break;
+      return {
+        ...state,
+        openedHints: action.value
+      }
+      break;
     case 'setElapsedTime':
       return {
         ...state,
         elapsedTime: action.value
       }
-  break;
-    default:
-      return state;
-  }
+      break;
+    case 'reset':
+      return {
+        ...state,
+        activePuzzleId: "intro",
+        playerId: getUUID(),
+        openedHints: 0,
+        elapsedTime: 0
+      }
+      break;
+  };
+  console.log(JSON.stringify(state));
+  return state;
 };

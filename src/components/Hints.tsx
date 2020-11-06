@@ -30,7 +30,7 @@ const useStyles = createUseStyles({
 })
 
 export const Hints = ({ source }: HintsProps) => {
-    const [openedHints, setOpenendHints] = React.useState(0);
+    //const [openedHints, setOpenendHints] = React.useState(0);
     const classes = useStyles();
     const {state, dispatch}=useGameContext();
 
@@ -38,10 +38,10 @@ export const Hints = ({ source }: HintsProps) => {
         event.preventDefault();
 
         //only open the hint if the previous one is already opened
-        if (event.currentTarget.dataset.key && (+event.currentTarget.dataset.key) - openedHints == 1) {
+        if (event.currentTarget.dataset.key && (+event.currentTarget.dataset.key) - state.openedHints == 1) {
             //TODO: register opening the hint
             engine.registerHint(state.playerId);
-            dispatch({type:'',value:state.openedHints+1});
+            dispatch({type:'setOpenedHints',value:state.openedHints+1});
             event.currentTarget.nextElementSibling!.className = classes.open;
             event.currentTarget.className=classes.openhint;
         }
@@ -61,3 +61,5 @@ export const Hints = ({ source }: HintsProps) => {
         </React.Fragment>
     );
 }
+
+export default Hints;
