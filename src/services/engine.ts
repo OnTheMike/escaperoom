@@ -27,8 +27,8 @@ const FETCH_PUZZLE=gql`query GetPuzzle($gameId: String!, $puzzleId: String!){
         answerType
       }}`;
 
-const REGISTER_HINT=gql`mutation RegisterHint($gameId: String!,$playerId:String!) {
-    registerHint(gameId: $gameId, playerId: $playerId)
+const REGISTER_HINT=gql`mutation RegisterHint($gameId: String!,$playerId:String!, $openedHints:Int!) {
+    registerHint(gameId: $gameId, playerId: $playerId, openedHints: $openedHints)
   }
 `;
 
@@ -62,10 +62,10 @@ export const startGame = async (playerId: string, name: string) => {
     return result.data?.startGame;
 }
 
-export const registerHint = async (playerId: string) => {
+export const registerHint = async (playerId: string, openedHints: number) => {
     console.log(JSON.stringify(startGame));
     const result = await client.mutate({
-        mutation: REGISTER_HINT, variables: { gameId: "rome", playerId: playerId }
+        mutation: REGISTER_HINT, variables: { gameId: "rome", playerId: playerId, openedHints: openedHints }
     });
 
     if (result.errors) {
