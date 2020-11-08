@@ -9,7 +9,8 @@ import { useGameContext } from '../GameContext';
 
 const Answer=React.lazy(() => import('./Answer'));
 const Timer = React.lazy(() => import('./Timer'));
-const GameStart=React.lazy(() => import('./GameStart'));
+const GameStart=React.lazy(() => import('./Start'));
+const Finish=React.lazy(() => import('./Finish'));
 
 const useStyles = createUseStyles({
     content: {
@@ -40,11 +41,12 @@ const Puzzle = () => {
 
     return (
         <div className={classes.content}>
-            {puzzleData.answerType != AnswerType.INTRO && <Suspense fallback=""><Timer startSeconds={state.elapsedTime} /></Suspense>}
+            {puzzleData.answerType != AnswerType.START && <Suspense fallback=""><Timer startSeconds={state.elapsedTime} /></Suspense>}
             <h1>{puzzleData.title}</h1>
             <Text source={puzzleData.body ?? [""]} />
-            {puzzleData.answerType == AnswerType.INTRO && <Suspense fallback="Laden..."><GameStart /></Suspense>}
-            {puzzleData.answerType != AnswerType.INTRO && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} /></Suspense>}
+            {puzzleData.answerType == AnswerType.START && <Suspense fallback="Laden..."><GameStart /></Suspense>}
+            {puzzleData.answerType != AnswerType.START && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} /></Suspense>}
+            {puzzleData.answerType == AnswerType.FINISH && <Suspense fallback="Laden..."><Finish  /></Suspense>}
             <Hints source={puzzleData.hints ?? [""]} />
         </div>
     )

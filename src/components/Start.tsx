@@ -10,7 +10,7 @@ const useStyles = createUseStyles({
     }
 })
 
-export const GameStart = () => {
+export const Start = () => {
     const [name, setName] = React.useState('');
     const { state, dispatch } = useGameContext();
     const classes = useStyles();
@@ -30,4 +30,4 @@ export const GameStart = () => {
     )
 }
 
-export default GameStart;
+export default Start;
