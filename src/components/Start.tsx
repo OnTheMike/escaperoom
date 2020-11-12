@@ -8,6 +8,13 @@ import Button from './Button';
 const useStyles = createUseStyles({
     answer: {
         "border-style": "line"
+    },
+    input: {
+    borderRadius: 15,
+    fontSize: 25,
+    marginTop: 10,
+    height: 40,
+    marginRight: 20
     }
 })
 
@@ -27,7 +34,7 @@ export const Start = () => {
     }
 
     return (
-        <div className={classes.answer}>Kies een naam: <input onChange={(e: any) => setName(e.target.value)} /><Button onClick={() => startGame()}>Start spel</Button></div>
+        <div className={classes.answer}>Kies een naam: <input className={classes.input} onChange={(e: any) => setName(e.target.value)} /><Button onClick={() => startGame()}>Start spel</Button></div>
     )
 }
 

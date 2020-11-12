@@ -4,6 +4,12 @@ export interface PuzzleProps  {
     body?: string[];
     answerType: string;
     hints?: string[];
+    navigation?: NavigationItem[];
+}
+
+export interface NavigationItem {
+    text: string;
+    puzzleId: string;
 }
 
 export enum AnswerType {

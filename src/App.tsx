@@ -8,7 +8,9 @@ const Puzzle = React.lazy(() => import('./components/Puzzle'));
 const theme = {
   buttonColor: '#8F4848',
   fontFamily: 'Praetorium',
-  paddingLeft: 20
+  marginLeft: 20,
+  marginTop: 30,
+  letterSpacing: `0.10em !important`
 }
 
 const styles = {
@@ -20,18 +22,69 @@ const styles = {
       src: [
         'url("/fonts/PRAEBRG_.woff") format("woff")'
       ]
-    }]
+    }],
+  '@global': {
+    html: {
+      overflowY: 'scroll',
+      margin: 0,
+      padding: 0,
+      border: 0,
+      outline: 0,
+      verticalAlign: 'baseline',
+      background: 'transparent'
+    },
+    body: {
+      margin: 0,
+      padding: 0,
+      position: 'static',
+      overflowY: 'auto',
+    },
+    'h1, h2, h3, h4, h5, h6, p, span, ul, li': {
+      margin: 0,
+      padding: 0
+    },
+    svg: {
+      display: 'block'
+    },
+    'p, h1, h2, h3, h4, h5, h6': {
+      padding: 0,
+      margin: 0
+    },
+    a: {
+      textDecoration: 'none',
+      '&:focus': {
+        outline: 0
+      }
+    },
+
+    button: {
+      '&:focus': {
+        outline: 0
+      }
+    },
+    input: {
+      '&:focus': {
+        outline: 0
+      }
+    },
+
+    iframe: {
+      border: 0,
+      padding: 0,
+      margin: 0
+    },
+  }
 }
 
 function App() {
   return (
     <ThemeProvider theme={theme}>
-        <Header />
-        <Suspense fallback="Loading escaperoom">
-          <GameContextProvider>
-            <Puzzle />
-          </GameContextProvider>
-        </Suspense>
+      <Header />
+      <Suspense fallback="Loading escaperoom">
+        <GameContextProvider>
+          <Puzzle />
+        </GameContextProvider>
+      </Suspense>
     </ThemeProvider>
   );
 }

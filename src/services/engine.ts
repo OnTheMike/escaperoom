@@ -25,6 +25,10 @@ const FETCH_PUZZLE=gql`query GetPuzzle($gameId: String!, $puzzleId: String!){
         body
         hints
         answerType
+        navigation {
+            text
+            puzzleId
+        }
       }}`;
 
 const REGISTER_HINT=gql`mutation RegisterHint($gameId: String!,$playerId:String!, $openedHints:Int!) {

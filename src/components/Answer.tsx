@@ -1,21 +1,49 @@
 import React, { useEffect } from 'react';
 import * as engine from '../services/engine';
-import { createUseStyles } from 'react-jss';
+import { createUseStyles, useTheme } from 'react-jss';
 import { AnswerType } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
 import Button from './Button';
+import TitleBar from './TitleBar';
 
-const useStyles = createUseStyles({
+const useStyles = createUseStyles((theme: any) => ({
+    answerBox: {
+        marginTop: theme.marginTop,
+        marginLeft: theme.marginLeft
+    },
     answer: {
-        "border-style": "line"
+        borderStyle: "line",
+        verticalAlign: 'middle'
+    },
+    answerBar: {
+        color: 'white',
+        fontFamily: theme.fontFamily,
+        backgroundColor: theme.buttonColor,
+        paddingLeft: theme.marginLeft,
+        letterSpacing: theme.letterSpacing,
+        marginTop: theme.marginTop + 20,
+        fontSize: 20,
+        paddingTop: 7,
+        paddingBottom: 7,
+        width: 150,
+        borderTopRightRadius: 15,
+    borderBottomRightRadius: 15
+    },
+    
+    input: {
+        borderRadius: 15,
+        fontSize: 25,
+        marginTop: 10,
+        height: 40,
+        marginRight: 20
     }
-})
+}))
 
-export const Answer = ({answerType}:{answerType:string}) => {
+export const Answer = ({ answerType }: { answerType: string }) => {
     const [answer, setAnswer] = React.useState('');
     const [answerState, setAnswerState] = React.useState('');
     const { state, dispatch } = useGameContext();
-    const classes=useStyles();
+    const classes = useStyles(useTheme());
 
     const startGame = async () => {
         //start the game
@@ -57,20 +85,19 @@ export const Answer = ({answerType}:{answerType:string}) => {
     }
 
     const reset = () => {
-        //localStorage.removeItem('gameContext');
-        dispatch({type:'reset',value:''});
+        dispatch({ type: 'reset', value: '' });
     }
 
     let answerInput;
     switch (answerType) {
         case AnswerType.DEADEND:
-            answerInput=<div className={classes.answer}><Button onClick={reset}>Reset</Button></div>
+            answerInput = <div className={classes.answer}><Button onClick={reset}>Reset</Button></div>
             break;
         case AnswerType.NEXT:
-            answerInput=<div className={classes.answer}><Button onClick={next}>Verder</Button></div>
+            answerInput = <div className={classes.answer}><Button onClick={next}>Verder</Button></div>
             break;
         default:
-            answerInput=<div className={classes.answer}><input onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
+            answerInput = <div className={classes.answer}><input className={classes.input} onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
             break;
     }
 
@@ -90,8 +117,11 @@ export const Answer = ({answerType}:{answerType:string}) => {
 
     return (
         <React.Fragment>
-        {answerInput}
-        {answerResponse}
+            {answerType!=AnswerType.NEXT && <TitleBar>antwoord</TitleBar>}
+            <div className={classes.answerBox}>
+                {answerInput}
+                {answerResponse}
+            </div>
         </React.Fragment>
     );
 

@@ -44,7 +44,6 @@ export const GameContextProvider = ({ children }: { children: JSX.Element }) => 
 
   useEffect(() => {
     localStorage.setItem("gameContext", JSON.stringify(state));
-
   }, [state]);
 
   return (

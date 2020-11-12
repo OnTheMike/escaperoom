@@ -1,15 +1,4 @@
 import React, { useEffect } from 'react';
-import { createUseStyles } from 'react-jss';
-
-const useStyles = createUseStyles({
-    timer:{
-        top:20,
-        "z-index":1000,
-        color:"black",
-        "text-decoration":"none",
-        float:"right"
-    }
-});
 
 enum TimeState {
     ROMAN="ROMAN",
@@ -31,8 +20,6 @@ export const Timer = ({startSeconds}:{startSeconds:number}) => {
     const [time,setTime]=React.useState(startSeconds);
     const [displayStyle,setDisplayStyle]=React.useState(TimeState.LATIN);
 
-    //console.log(`timer-startSeconds: ${startSeconds}`);
-    //setTime(startSeconds);
 
     const switchDisplay = (e:React.MouseEvent<HTMLElement>) =>
     {
@@ -41,8 +28,6 @@ export const Timer = ({startSeconds}:{startSeconds:number}) => {
             setDisplayStyle(TimeState.LATIN);
         else
             setDisplayStyle(TimeState.ROMAN);
-        console.log(displayStyle);
-        //setDisplayTime(formatTime());
     }
 
     useEffect(() => {
@@ -52,18 +37,11 @@ export const Timer = ({startSeconds}:{startSeconds:number}) => {
         return () => clearInterval(timer);
       },[time]);
 
-      const classes=useStyles();
-
       const formatTime = () => {
-        if(localStorage.getItem("activePuzzleId")==="intro")
-            return "";
-
-        //const epoch=Date.now() / 1000;
         const date=new Date(1970,0,1,0,0,time);
 
         if(displayStyle===TimeState.ROMAN)
         {
-            //let s=rome(date.getSeconds()+1);
             let s="";
             if(date.getHours()>0)
                 s=`${rome(date.getHours()+1)}:`;
@@ -74,12 +52,10 @@ export const Timer = ({startSeconds}:{startSeconds:number}) => {
         }
         else
             return date.toLocaleTimeString();
-
       }
 
-
       return(
-          <a href="#" className={classes.timer} onClick={switchDisplay}>{formatTime()}</a>
+          <span onClick={switchDisplay}>{formatTime()}</span>
       )
 
 }

@@ -1,9 +1,9 @@
-import { ENGINE_METHOD_ALL } from 'constants';
 import React, { useEffect } from 'react';
 import { createUseStyles } from 'react-jss';
 import { useGameContext } from '../GameContext';
 import { Text } from './Text';
 import * as engine from '../services/engine';
+import TitleBar from './TitleBar';
 
 type HintsProps =
     {
@@ -30,7 +30,6 @@ const useStyles = createUseStyles({
 })
 
 export const Hints = ({ source }: HintsProps) => {
-    //const [openedHints, setOpenendHints] = React.useState(0);
     const classes = useStyles();
     const {state, dispatch}=useGameContext();
 
@@ -49,6 +48,7 @@ export const Hints = ({ source }: HintsProps) => {
 
     return (
         <React.Fragment>
+            <TitleBar>hints</TitleBar>
             {source.length>0&&<span>Hints kunnen alleen op volgorde geopend worden</span>}
             {source.map((value, index) => {
                 return <div key={index}>
