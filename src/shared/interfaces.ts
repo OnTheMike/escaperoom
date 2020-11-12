@@ -7,6 +7,7 @@ export interface PuzzleProps  {
 }
 
 export enum AnswerType {
+    NONE="NONE",
     INTRO="INTRO",
     NEXT="NEXT",
     START="START",

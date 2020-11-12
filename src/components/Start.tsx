@@ -3,6 +3,7 @@ import * as engine from '../services/engine';
 import { createUseStyles } from 'react-jss';
 import { AnswerType } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
+import Button from './Button';
 
 const useStyles = createUseStyles({
     answer: {
@@ -26,7 +27,7 @@ export const Start = () => {
     }
 
     return (
-        <div className={classes.answer}>Kies een naam: <input onChange={(e: any) => setName(e.target.value)} /><button onClick={() => startGame()}>Start spel</button></div>
+        <div className={classes.answer}>Kies een naam: <input onChange={(e: any) => setName(e.target.value)} /><Button onClick={() => startGame()}>Start spel</Button></div>
     )
 }
 

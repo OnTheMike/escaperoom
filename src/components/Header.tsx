@@ -1,7 +1,7 @@
 import React from 'react';
-import { createUseStyles } from 'react-jss';
+import { createUseStyles, useTheme } from 'react-jss';
 
-const useStyles = createUseStyles({
+const useStyles = createUseStyles((theme:any) => ({
     // '@font-face': [
     //     {
     //       fontFamily: 'MontserratRegular',
@@ -10,20 +10,26 @@ const useStyles = createUseStyles({
     //       ]
     //     }],
     header: {
-      "background-image":"url(/images/header_bg.jpg)",
-        //padding: {top: 10, left: 16, bottom: 10},
-        color: 'white',
-        position: 'fixed',
-        width: '100%',
-        'z-index':1000
+ 
+        //position: 'fixed',
+        zIndex:1000,
+        fontFamily: theme.fontFamily,
+        letterSpacing: `0.10em !important`,
+        fontSize: 30,
+        backgroundColor: theme.buttonColor,
+        width: 600,
+        borderTopRightRadius: 40,
+        borderBottomRightRadius: 40
       },
     time: {
       float:"right",
       "padding-right":10
     },
     headerTitle: {
-      float:'left',
-      'padding-left':'10px'
+      color: 'white',
+      paddingLeft:theme.paddingLeft,
+      paddingTop:10,
+      paddingBottom:10
     }
     
       
@@ -43,10 +49,10 @@ const useStyles = createUseStyles({
     //   .sticky + .content {
     //     padding-top: 102px;
     //   }
-  })
+  }))
 
 export const Header = () => {
-    const classes = useStyles();
+    const classes = useStyles(useTheme());
     return (
         <div className={classes.header} id="myHeader">
             <h2 className={classes.headerTitle}>De weg naar Rome</h2>

@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect } from 'react';
 import * as engine from '../services/engine';
-import { createUseStyles } from 'react-jss';
+import { createUseStyles, ThemeProvider, useTheme } from 'react-jss';
 import Text from './Text';
 import Hints from './Hints';
 
@@ -12,16 +12,16 @@ const Timer = React.lazy(() => import('./Timer'));
 const GameStart=React.lazy(() => import('./Start'));
 const Finish=React.lazy(() => import('./Finish'));
 
-const useStyles = createUseStyles({
+const useStyles = createUseStyles((theme:any) => ({
     content: {
-        padding: { top: 80, left: 16 }
+        paddingLeft: theme.paddingLeft
     }
-})
+}))
 
 const Puzzle = () => {
     const [puzzleLoading, setLoading] = React.useState(true);
     const [puzzleData, setData] = React.useState({} as PuzzleProps);
-    const classes = useStyles();
+    const classes = useStyles(useTheme);
     const { state } = useGameContext();
 
     useEffect(() => {
@@ -45,7 +45,7 @@ const Puzzle = () => {
             <h1>{puzzleData.title}</h1>
             <Text source={puzzleData.body ?? [""]} />
             {puzzleData.answerType == AnswerType.START && <Suspense fallback="Laden..."><GameStart /></Suspense>}
-            {puzzleData.answerType != AnswerType.START && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} /></Suspense>}
+            {(puzzleData.answerType != AnswerType.START && puzzleData.answerType != AnswerType.NONE) && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} /></Suspense>}
             {puzzleData.answerType == AnswerType.FINISH && <Suspense fallback="Laden..."><Finish  /></Suspense>}
             <Hints source={puzzleData.hints ?? [""]} />
         </div>

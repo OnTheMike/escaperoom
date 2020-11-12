@@ -3,6 +3,7 @@ import * as engine from '../services/engine';
 import { createUseStyles } from 'react-jss';
 import { AnswerType } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
+import Button from './Button';
 
 const useStyles = createUseStyles({
     answer: {
@@ -62,18 +63,14 @@ export const Answer = ({answerType}:{answerType:string}) => {
 
     let answerInput;
     switch (answerType) {
-        case AnswerType.INTRO:
-            //calculate unique gameid
-            answerInput=<div className={classes.answer}>Kies een naam: <input onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => startGame()}>Start spel</button></div>
-            break;
         case AnswerType.DEADEND:
-            answerInput=<div className={classes.answer}><button onClick={reset}>Reset</button></div>
+            answerInput=<div className={classes.answer}><Button onClick={reset}>Reset</Button></div>
             break;
         case AnswerType.NEXT:
-            answerInput=<div className={classes.answer}><button onClick={next}>Verder</button></div>
+            answerInput=<div className={classes.answer}><Button onClick={next}>Verder</Button></div>
             break;
         default:
-            answerInput=<div className={classes.answer}><input onChange={(e: any) => setAnswer(e.target.value)} /><button onClick={() => checkAnswer()}>Check</button></div>;
+            answerInput=<div className={classes.answer}><input onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
             break;
     }
 
