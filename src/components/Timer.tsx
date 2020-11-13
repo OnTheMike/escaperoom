@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useGameContext } from '../GameContext';
+import TitleBar from './TitleBar';
 
 enum TimeState {
     ROMAN = "ROMAN",
@@ -19,11 +20,11 @@ const rome = (num: number) => {
 
 export const Timer = () => {
 
-    const { state, dispatch } = useGameContext();
+    const { state } = useGameContext();
     const [time, setTime] = React.useState(state.elapsedTime);
+    const [previousServerTime, setPreviousServerTime] = React.useState(state.elapsedTime);
     const [serverTime, setServerTime] = React.useState(-1);
     const [displayStyle, setDisplayStyle] = React.useState(TimeState.LATIN);
-
 
     const switchDisplay = (e: React.MouseEvent<HTMLElement>) => {
         e.preventDefault();
@@ -42,10 +43,15 @@ export const Timer = () => {
         const timer = setInterval(() => {
             if (serverTime > -1) {
                 console.log(`${time}- ${serverTime} = ${time - serverTime}`);
-                if (time - serverTime < 10) 
+                // if (time - serverTime < 10) 
+                if (serverTime != previousServerTime)
                     setTime(serverTime);
                 else
                     setTime(time + 1);
+
+                setPreviousServerTime(serverTime);
+                // else
+                //     setTime(time + 1);
                 setServerTime(-1);
             } else
                 setTime(time + 1);
@@ -69,8 +75,11 @@ export const Timer = () => {
             return date.toLocaleTimeString();
     }
 
+    if (state.puzzleId == "start")
+        return <React.Fragment />
+
     return (
-        <span onClick={switchDisplay}>{formatTime()}</span>
+        <TitleBar><span onClick={switchDisplay}>{formatTime()}</span></TitleBar>
     )
 
 }

@@ -102,11 +102,13 @@ const reducer = (state: GameContextType, action: Actions) => {
       }
       break;
     case 'reset':
+
       return {
         puzzleId: "start",
         playerId: getUUID(),
         openedHints: 0,
-        elapsedTime: 0
+        elapsedTime: 0,
+        existed: false
       }
       break;
     case 'setGameState':

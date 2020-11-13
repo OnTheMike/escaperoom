@@ -2,7 +2,6 @@ import React, { Suspense } from 'react';
 import injectSheet, { ThemeProvider, useTheme } from 'react-jss';
 import { Header } from './components/Header';
 import Timer from './components/Timer';
-import TitleBar from './components/TitleBar';
 import { GameContextProvider, useGameContext } from './GameContext';
 
 const Puzzle = React.lazy(() => import('./components/Puzzle'));
@@ -85,7 +84,7 @@ function App() {
       <Suspense fallback="Loading escaperoom">
         <GameContextProvider>
           <React.Fragment>
-           <TitleBar><Timer/></TitleBar>
+            <Timer />
             <Puzzle />
           </React.Fragment>
         </GameContextProvider>
