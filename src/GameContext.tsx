@@ -1,10 +1,15 @@
+
+
 import React, { createContext, Dispatch, useEffect } from 'react';
+import * as engine from './services/engine';
 
 export type GameContextType = {
   playerId: string,
-  activePuzzleId: string,
+  puzzleId: string,
   openedHints: number,
-  elapsedTime: number
+  elapsedTime: number,
+  existing: boolean
+
 }
 
 const getUUID = () => {
@@ -18,11 +23,12 @@ const getUUID = () => {
   return uuid;
 }
 
-const initialState: GameContextType = JSON.parse(localStorage.getItem("gameContext") as string) || {
-  activePuzzleId: "start",
-  playerId: getUUID(),
+const initialState: GameContextType = {
+  puzzleId: "start",
+  playerId: ("playerId" in localStorage) ? localStorage.getItem("playerId") as string : getUUID(),
   openedHints: 0,
-  elapsedTime: 0
+  elapsedTime: 0,
+  existing: ("playerId" in localStorage)
 }
 
 interface Actions {
@@ -43,7 +49,22 @@ export const GameContextProvider = ({ children }: { children: JSX.Element }) => 
   const [state, dispatch] = React.useReducer(reducer, initialState);
 
   useEffect(() => {
-    localStorage.setItem("gameContext", JSON.stringify(state));
+    (async () => {
+      //localStorage.setItem("gameContext", JSON.stringify(state));
+      if (state.puzzleId === 'start') {
+        if (state.existing) {
+          //fetch userData
+          console.log('start loading the existing data');
+          const gameState=await engine.gameState(state.playerId);
+          console.log(`gameState: ${JSON.stringify(gameState)}`);
+          dispatch({type:'setGameState',value: gameState});
+        }
+      }
+      else
+        localStorage.setItem("playerId", state.playerId);
+
+      console.log(JSON.stringify(state));
+    })()
   }, [state]);
 
   return (
@@ -58,11 +79,11 @@ const reducer = (state: GameContextType, action: Actions) => {
         ...state,
         playerId: action.value
       };
-    case 'setActivePuzzleId':
-      if (action.value != state.activePuzzleId)
+    case 'setPuzzleId':
+      if (action.value != state.puzzleId)
         return {
           ...state,
-          activePuzzleId: action.value,
+          puzzleId: action.value,
           openedHints: 0
         }
       else
@@ -82,13 +103,16 @@ const reducer = (state: GameContextType, action: Actions) => {
       break;
     case 'reset':
       return {
-        ...state,
-        activePuzzleId: "start",
+        puzzleId: "start",
         playerId: getUUID(),
         openedHints: 0,
         elapsedTime: 0
       }
       break;
+    case 'setGameState':
+      return {
+        ...action.value
+      }
   };
   console.log(JSON.stringify(state));
   return state;

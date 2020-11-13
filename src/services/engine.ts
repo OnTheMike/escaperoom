@@ -36,6 +36,15 @@ const REGISTER_HINT=gql`mutation RegisterHint($gameId: String!,$playerId:String!
   }
 `;
 
+const GAME_STATE=gql`mutation GameState($playerId:String!) {
+    gameState(playerId: $playerId) {
+        playerId,
+        puzzleId,
+        elapsedTime,
+        openedHints
+    }
+  }`;
+
 const client = new ApolloClient({link: createHttpLink({
         uri: "https://5c632nyibbbtrl52o2euamy2rq.appsync-api.eu-west-1.amazonaws.com/graphql",
         headers: { 'x-api-key': 'da2-m2iydcopuzffzpd5izlw4exh3e' },
@@ -43,15 +52,28 @@ const client = new ApolloClient({link: createHttpLink({
     cache: new InMemoryCache()
 });
 
+
 export const useFetchPuzzle = async (puzzleId: string) => {
     const response = await client.query({
         query: FETCH_PUZZLE,variables:{gameId: "rome", puzzleId: puzzleId}});
 
-    console.log(JSON.stringify(response));
+    //console.log(JSON.stringify(response));
     if (response.errors || !response.data.puzzle) {
         return { puzzleId: "-1", title: "Helaas", body: ["Dood punt bereikt..."],answerType:"DEADEND" };
     }
     return response.data.puzzle;
+}
+
+export const gameState = async (playerId: string) => {
+    const result = await client.mutate({
+        mutation: GAME_STATE, variables: { playerId: playerId }
+    });
+
+    if (result.errors) {
+        console.log(result.errors);
+    }
+
+    return result.data?.gameState;
 }
 
 export const startGame = async (playerId: string, name: string) => {

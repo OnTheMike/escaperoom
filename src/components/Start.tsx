@@ -29,7 +29,7 @@ export const Start = () => {
         const result = await engine.startGame(state.playerId, name);
 
         if (result && result.nextPuzzleId) {
-            dispatch({ type: 'setActivePuzzleId', value: result.nextPuzzleId });
+            dispatch({ type: 'setPuzzleId', value: result.nextPuzzleId });
         }
     }
 

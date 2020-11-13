@@ -16,13 +16,13 @@ const Navigation = ({ source }: { source: NavigationItem[] }) => {
     const { state, dispatch } = useGameContext();
 
     const loadPuzzle = (nextPuzzleId: string) => {
-        dispatch({ type: 'setActivePuzzleId', value: nextPuzzleId });
+        dispatch({ type: 'setPuzzleId', value: nextPuzzleId });
     }
 
 
     return <div className={classes.navigationBox}>
         {source.map((value, index) => {
-            return <Button onClick={() => loadPuzzle(value.puzzleId)}>{value.text}</Button>
+            return <Button key={index} onClick={() => loadPuzzle(value.puzzleId)}>{value.text}</Button>
         })}
     </div>
 }

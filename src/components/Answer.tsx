@@ -51,7 +51,7 @@ export const Answer = ({ answerType }: { answerType: string }) => {
         const result = await engine.startGame(state.playerId, answer);
 
         if (result && result.nextPuzzleId) {
-            dispatch({ type: 'setActivePuzzleId', value: result.nextPuzzleId });
+            dispatch({ type: 'setPuzzleId', value: result.nextPuzzleId });
         }
         setAnswer('');
 
@@ -64,7 +64,7 @@ export const Answer = ({ answerType }: { answerType: string }) => {
             return;
         }
 
-        const result = await engine.validatePuzzle(state.activePuzzleId, answer, state.playerId);
+        const result = await engine.validatePuzzle(state.puzzleId, answer, state.playerId);
 
         console.log(JSON.stringify(result));
         if (result && result.elapsedTime)
@@ -74,7 +74,7 @@ export const Answer = ({ answerType }: { answerType: string }) => {
             //reset fields
             setAnswerState('');
             setAnswer('');
-            dispatch({ type: 'setActivePuzzleId', value: result.nextPuzzleId });
+            dispatch({ type: 'setPuzzleId', value: result.nextPuzzleId });
         }
         else
             setAnswerState("INCORRECT");

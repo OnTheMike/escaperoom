@@ -6,11 +6,8 @@ import Hints from './Hints';
 
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
-import classes from '*.module.css';
-import TitleBar from './TitleBar';
 
 const Answer=React.lazy(() => import('./Answer'));
-const Timer = React.lazy(() => import('./Timer'));
 const GameStart=React.lazy(() => import('./Start'));
 const Finish=React.lazy(() => import('./Finish'));
 const Navigation=React.lazy(() => import('./Navigation'));
@@ -37,9 +34,12 @@ const Puzzle = () => {
     
     useEffect(() => {
         (async () => {
-            if (state.activePuzzleId != puzzleData.puzzleId) {
+            console.log(state.puzzleId);
+            console.log(puzzleData.puzzleId);
+            console.log(!((state.puzzleId=="start")&&(state.existing)));
+            if ((state.puzzleId != puzzleData.puzzleId)&&(!((state.puzzleId=="start")&&(state.existing)))){
                 setLoading(true);
-                setData(await engine.useFetchPuzzle(state.activePuzzleId));
+                setData(await engine.useFetchPuzzle(state.puzzleId));
                 setLoading(false);
                 console.log("called when data changes");
             }
@@ -47,13 +47,12 @@ const Puzzle = () => {
     }, [state]);
 
     if (puzzleLoading) {
-        return <span>puzzle wordt geladen</span>
+        return <h1 className={classes.title}>Puzzel wordt geladen</h1>
     }
 
     //TODO: resolve the reloading of the the time when switching puzzle
     return (
         <React.Fragment>
-            {puzzleData.answerType != AnswerType.START && <Suspense fallback=""><TitleBar><Timer startSeconds={state.elapsedTime} /></TitleBar></Suspense>}
             <h1 className={classes.title}>{puzzleData.title}</h1>
             <Text source={puzzleData.body ?? []} />
             {puzzleData.navigation && puzzleData.navigation.length>0 && <Navigation source={puzzleData.navigation} />}
