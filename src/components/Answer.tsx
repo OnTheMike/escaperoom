@@ -15,20 +15,20 @@ const useStyles = createUseStyles((theme: any) => ({
         borderStyle: "line",
         verticalAlign: 'middle'
     },
-    answerBar: {
-        color: 'white',
-        fontFamily: theme.fontFamily,
-        backgroundColor: theme.buttonColor,
-        paddingLeft: theme.marginLeft,
-        letterSpacing: theme.letterSpacing,
-        marginTop: theme.marginTop + 20,
-        fontSize: 20,
-        paddingTop: 7,
-        paddingBottom: 7,
-        width: 150,
-        borderTopRightRadius: 15,
-    borderBottomRightRadius: 15
-    },
+    // answerBar: {
+    //     color: 'white',
+    //     fontFamily: theme.fontFamily,
+    //     backgroundColor: theme.primaryColor,
+    //     paddingLeft: theme.marginLeft,
+    //     letterSpacing: theme.letterSpacing,
+    //     marginTop: theme.marginTop + 20,
+    //     fontSize: 20,
+    //     paddingTop: 7,
+    //     paddingBottom: 7,
+    //     width: 150,
+    //     borderTopRightRadius: 15,
+    // borderBottomRightRadius: 15
+    // },
     
     input: {
         borderRadius: 15,

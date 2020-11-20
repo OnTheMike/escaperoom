@@ -7,7 +7,7 @@ import { GameContextProvider, useGameContext } from './GameContext';
 const Puzzle = React.lazy(() => import('./components/Puzzle'));
 
 const theme = {
-  buttonColor: '#8F4848',
+  primaryColor: '#8F4848',
   fontFamily: 'Praetorium',
   marginLeft: 20,
   marginTop: 30,
@@ -39,6 +39,7 @@ const styles = {
       padding: 0,
       position: 'static',
       overflowY: 'auto',
+      backgroundImage: `url('/images/rome_bg.jpg')`
     },
     'h1, h2, h3, h4, h5, h6, p, span, ul, li': {
       margin: 0,

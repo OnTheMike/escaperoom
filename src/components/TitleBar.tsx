@@ -5,7 +5,7 @@ const useStyles = createUseStyles((theme: any) => ({
     titleBar: {
         color: 'white',
         fontFamily: theme.fontFamily,
-        backgroundColor: theme.buttonColor,
+        backgroundColor: theme.primaryColor,
         paddingLeft: theme.marginLeft,
         letterSpacing: theme.letterSpacing,
         marginTop: theme.marginTop + 20,

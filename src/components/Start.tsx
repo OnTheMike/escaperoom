@@ -1,13 +1,14 @@
 import React, { useEffect } from 'react';
 import * as engine from '../services/engine';
-import { createUseStyles } from 'react-jss';
+import { createUseStyles, useTheme } from 'react-jss';
 import { AnswerType } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
 import Button from './Button';
 
-const useStyles = createUseStyles({
+const useStyles = createUseStyles((theme:any) => ({
     answer: {
-        "border-style": "line"
+        marginLeft: theme.marginLeft,
+        marginTop: theme.marginTop + 20
     },
     input: {
     borderRadius: 15,
@@ -16,12 +17,12 @@ const useStyles = createUseStyles({
     height: 40,
     marginRight: 20
     }
-})
+}))
 
 export const Start = () => {
     const [name, setName] = React.useState('');
     const { state, dispatch } = useGameContext();
-    const classes = useStyles();
+    const classes = useStyles(useTheme());
 
     const startGame = async () => {
         //start the game

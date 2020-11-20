@@ -9,9 +9,6 @@ import { createUseStyles } from 'react-jss';
 //@ts-ignore
 const InnerImageZoom = React.lazy(() => import('react-inner-image-zoom'));
 
-
-
-
 type TextProps =
     {
         source: string[];

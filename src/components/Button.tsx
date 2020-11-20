@@ -3,7 +3,7 @@ import { createUseStyles, useTheme } from 'react-jss';
 
 const useStyles = createUseStyles((theme:any) => ({
     button: {
-        background: theme.buttonColor,
+        backgroundColor: theme.primaryColor,
         borderRadius: 40,
         paddingLeft: 20,
         paddingRight: 20,
@@ -12,7 +12,7 @@ const useStyles = createUseStyles((theme:any) => ({
         border: 0,
         fontSize:20,
         fontFamily: theme.fontFamily,
-        letterSpacing: `0.10em !important`
+        letterSpacing: theme.letterSpacing
     }
 }))
 

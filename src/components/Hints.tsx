@@ -10,24 +10,41 @@ type HintsProps =
         source: string[];
     }
 
-const useStyles = createUseStyles({
+const useStyles = createUseStyles((theme:any) => ({
+    hintsContainer:{
+        marginLeft: theme.marginLeft
+    },
     collapsed: {
         display: 'none'
     },
     open: {
         display: 'block'
     },
+    hintButton:{
+        color: 'white',
+        fontFamily: theme.fontFamily,
+        backgroundColor: theme.primaryColor,
+        letterSpacing: theme.letterSpacing,
+        marginTop: theme.marginTop + 20,
+        fontSize: 15,
+        paddingTop: 4,
+        paddingBottom: 4,
+        paddingLeft: 10,
+        paddingRight: 10,
+        borderRadius: 15,
+        float: 'left',
+        marginRight: 20
+    },
     openhint: {
-        color: "black",
-        "font-size": 12
+        extend: 'hintButton'
     },
     closedhint:
     {
-        color: "lightgrey",
-        "font-size": 12
+        extend: 'hintButton',
+        opacity: 0.4
     }
 
-})
+}))
 
 export const Hints = ({ source }: HintsProps) => {
     const classes = useStyles();
@@ -49,15 +66,21 @@ export const Hints = ({ source }: HintsProps) => {
     return (
         <React.Fragment>
             <TitleBar>hints</TitleBar>
+            <div className={classes.hintsContainer}>
             {source.length>0&&<span>Hints kunnen alleen op volgorde geopend worden</span>}
             {source.map((value, index) => {
+                return <span>
+                    <button className={index<state.openedHints?classes.openhint:classes.closedhint} data-key={index + 1} onClick={openHint}>hint {index + 1}</button>
+                    </span>
+            })}
+            {source.map((value, index) => {
                 return <div key={index}>
-                    <h2 className={index<state.openedHints?classes.openhint:classes.closedhint} data-key={index + 1} onClick={openHint}>hint {index + 1}</h2>
                     <div className={index<state.openedHints?classes.open:classes.collapsed}>
                         <Text source={[value]} />
                     </div>
                 </div>
             })}
+            </div>
         </React.Fragment>
     );
 }
