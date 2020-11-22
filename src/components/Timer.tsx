@@ -1,3 +1,4 @@
+import { STATUS_CODES } from 'http';
 import React, { useEffect } from 'react';
 import { useGameContext } from '../GameContext';
 import TitleBar from './TitleBar';
@@ -75,7 +76,7 @@ export const Timer = () => {
             return date.toLocaleTimeString();
     }
 
-    if (state.puzzleId == "start")
+    if ((state.puzzleId == "start")||(state.puzzleId=="finish"))
         return <React.Fragment />
 
     return (

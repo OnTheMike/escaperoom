@@ -25,6 +25,7 @@ const FETCH_PUZZLE=gql`query GetPuzzle($gameId: String!, $puzzleId: String!){
         body
         hints
         answerType
+        question
         navigation {
             text
             puzzleId

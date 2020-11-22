@@ -26,7 +26,7 @@ export const Header = () => {
   const classes = useStyles(useTheme());
   return (
     <div className={classes.header} id="myHeader">
-      <h2 className={classes.headerTitle}>De weg naar Rome</h2>
+      <h2 className={classes.headerTitle}>Langs Romeinse wegen</h2>
     </div>
   )
 }

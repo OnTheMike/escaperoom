@@ -17,7 +17,15 @@ type TextProps =
 const useStyles = createUseStyles((theme: any)=> ({
     textBox:{
         marginLeft: theme.marginLeft,
-        marginTop: theme.marginTop
+        marginTop: theme.marginTop,
+        '& blockquote':{
+            fontFamily: theme.fontFamily,
+            fontSize: 30
+        },
+        '& p': {
+            width:600,
+            marginBottom: 20
+        }
     },
     image: {
         //'max-height': window.innerHeight/2,
@@ -46,6 +54,7 @@ export const Text = React.memo(({ source }: TextProps) => {
 
     return <div className={classes.textBox}> 
         {source.map((value, index) => {
+            //@ts-ignore
             return <ReactMarkdown key={index} renderers={renderers} source={value} />
         })}
     </div>

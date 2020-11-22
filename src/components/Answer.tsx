@@ -9,27 +9,16 @@ import TitleBar from './TitleBar';
 const useStyles = createUseStyles((theme: any) => ({
     answerBox: {
         marginTop: theme.marginTop,
-        marginLeft: theme.marginLeft
+        marginLeft: theme.marginLeft,
+        '& h2':{
+            fontSize: 15
+        }
     },
     answer: {
         borderStyle: "line",
         verticalAlign: 'middle'
     },
-    // answerBar: {
-    //     color: 'white',
-    //     fontFamily: theme.fontFamily,
-    //     backgroundColor: theme.primaryColor,
-    //     paddingLeft: theme.marginLeft,
-    //     letterSpacing: theme.letterSpacing,
-    //     marginTop: theme.marginTop + 20,
-    //     fontSize: 20,
-    //     paddingTop: 7,
-    //     paddingBottom: 7,
-    //     width: 150,
-    //     borderTopRightRadius: 15,
-    // borderBottomRightRadius: 15
-    // },
-    
+
     input: {
         borderRadius: 15,
         fontSize: 25,
@@ -39,7 +28,7 @@ const useStyles = createUseStyles((theme: any) => ({
     }
 }))
 
-export const Answer = ({ answerType }: { answerType: string }) => {
+export const Answer = ({ answerType, question }: { answerType: string, question?: string }) => {
     const [answer, setAnswer] = React.useState('');
     const [answerState, setAnswerState] = React.useState('');
     const { state, dispatch } = useGameContext();
@@ -97,7 +86,8 @@ export const Answer = ({ answerType }: { answerType: string }) => {
             answerInput = <div className={classes.answer}><Button onClick={next}>Verder</Button></div>
             break;
         default:
-            answerInput = <div className={classes.answer}><input className={classes.input} onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
+            //answerInput = <div className={classes.answer}><input className={classes.input} onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
+            answerInput = <div className={classes.answer}><input className={classes.input} value={answer} /><Button onClick={checkAnswer}>Check</Button></div>;
             break;
     }
 
@@ -117,8 +107,10 @@ export const Answer = ({ answerType }: { answerType: string }) => {
 
     return (
         <React.Fragment>
-            {answerType!=AnswerType.NEXT && <TitleBar>antwoord</TitleBar>}
+            {answerType != AnswerType.NEXT && <TitleBar>Opdracht</TitleBar>}
+
             <div className={classes.answerBox}>
+                {question != null && <h2>{question}</h2>}
                 {answerInput}
                 {answerResponse}
             </div>

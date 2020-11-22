@@ -58,8 +58,8 @@ export const Hints = ({ source }: HintsProps) => {
             //TODO: register opening the hint
             engine.registerHint(state.playerId, state.openedHints+1);
             dispatch({type:'setOpenedHints',value:state.openedHints+1});
-            event.currentTarget.nextElementSibling!.className = classes.open;
-            event.currentTarget.className=classes.openhint;
+            //event.currentTarget.nextElementSibling!.className = classes.open;
+            //event.currentTarget.className=classes.openhint;
         }
     }
 

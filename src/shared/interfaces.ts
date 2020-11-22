@@ -3,6 +3,7 @@ export interface PuzzleProps  {
     title?: string;
     body?: string[];
     answerType: string;
+    question?: string;
     hints?: string[];
     navigation?: NavigationItem[];
 }
