@@ -28,7 +28,6 @@ const useStyles = createUseStyles((theme: any)=> ({
         }
     },
     image: {
-        //'max-height': window.innerHeight/2,
         maxWidth: window.innerWidth / 2,
         objectFit: 'contain'
     }

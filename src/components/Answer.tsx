@@ -46,6 +46,10 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
 
     }
 
+    const onAnswerInput = (event:any) => {
+        setAnswer(event.target.value);
+    }
+
     const checkAnswer = async () => {
         console.log(`answer: ${answer}`);
         if ((answer === '') && (answerType !== AnswerType.NEXT)) {
@@ -87,7 +91,7 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
             break;
         default:
             //answerInput = <div className={classes.answer}><input className={classes.input} onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
-            answerInput = <div className={classes.answer}><input className={classes.input} value={answer} /><Button onClick={checkAnswer}>Check</Button></div>;
+            answerInput = <div className={classes.answer}><input className={classes.input} onChange={onAnswerInput} value={answer} /><Button onClick={checkAnswer}>Check</Button></div>;
             break;
     }
 
