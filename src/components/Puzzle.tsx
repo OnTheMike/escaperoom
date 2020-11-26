@@ -4,8 +4,9 @@ import { createUseStyles, ThemeProvider, useTheme } from 'react-jss';
 import Text from './Text';
 import Hints from './Hints';
 
-import { PuzzleProps, AnswerType } from '../shared/interfaces';
+import { PuzzleProps, AnswerType, Status } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
+import Button from './Button';
 
 const Answer = React.lazy(() => import('./Answer'));
 const GameStart = React.lazy(() => import('./Start'));
@@ -27,22 +28,34 @@ const Puzzle = () => {
     const [puzzleLoading, setLoading] = React.useState(true);
     const [puzzleData, setData] = React.useState({} as PuzzleProps);
     //const classes = useStyles(useTheme);
-    const { state } = useGameContext();
+    const { state, dispatch } = useGameContext();
     const classes = useStyles(useTheme());
 
     useEffect(() => {
         (async () => {
-            console.log(state.puzzleId);
-            console.log(puzzleData.puzzleId);
-            console.log(!((state.puzzleId == "start") && (state.existing)));
+            // console.log(state.puzzleId);
+            // console.log(puzzleData.puzzleId);
+            // console.log(!((state.puzzleId == "start") && (state.existing)));
             if ((state.puzzleId != puzzleData.puzzleId) && (!((state.puzzleId == "start") && (state.existing)))) {
                 setLoading(true);
                 setData(await engine.useFetchPuzzle(state.puzzleId));
                 setLoading(false);
-                console.log("called when data changes");
             }
         })()
     }, [state]);
+
+    const continueGame = async () => {
+        const gameState = await engine.continueGame(state.playerId);
+        dispatch({ type: 'setStatus', value: gameState.status });
+    }
+
+    if (state.status == Status.PAUSED) {
+        return <div className={classes.textContainer}>
+            <h1 >Spel gepauzeerd</h1>
+            <Button onClick={continueGame}>Verder spelen</Button>
+        </div>
+
+    }
 
     if (puzzleLoading) {
         return <h1 className={classes.textContainer}>Puzzel wordt geladen</h1>

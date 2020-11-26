@@ -1,12 +1,27 @@
+import { ENGINE_METHOD_ALL } from 'constants';
+import { create } from 'domain';
 import { STATUS_CODES } from 'http';
 import React, { useEffect } from 'react';
+import { createUseStyles } from 'react-jss';
 import { useGameContext } from '../GameContext';
+import { Status } from '../shared/interfaces';
 import TitleBar from './TitleBar';
+
+import * as engine from '../services/engine';
 
 enum TimeState {
     ROMAN = "ROMAN",
     LATIN = "LATIN"
 }
+
+const useStyles = createUseStyles({
+    playpause: {
+        float: 'right',
+        marginRight: 20,
+        fill: 'white',
+        cursor: 'pointer'
+    }
+});
 
 const rome = (num: number) => {
     let n = Math.floor(num);
@@ -21,12 +36,15 @@ const rome = (num: number) => {
 
 export const Timer = () => {
 
-    const { state } = useGameContext();
+    const { state, dispatch } = useGameContext();
     const [time, setTime] = React.useState(state.elapsedTime);
     const [previousServerTime, setPreviousServerTime] = React.useState(state.elapsedTime);
     const [serverTime, setServerTime] = React.useState(-1);
     const [displayStyle, setDisplayStyle] = React.useState(TimeState.LATIN);
+    const [hover, setHover] = React.useState(false);
+    const [active, setActive] = React.useState(false);
 
+    const classes = useStyles();
     const switchDisplay = (e: React.MouseEvent<HTMLElement>) => {
         e.preventDefault();
         if (displayStyle === TimeState.ROMAN)
@@ -37,13 +55,22 @@ export const Timer = () => {
 
     useEffect(() => {
         //when state is updated reset time
+        console.log('setting serverTime and active');
+        console.log(state.status);
         setServerTime(state.elapsedTime);
+        setActive(state.status == Status.PLAYING);
     }, [state]);
 
     useEffect(() => {
         const timer = setInterval(() => {
+            if (!active) {
+                if(time==0)
+                    setTime(serverTime);
+                return;
+            }
+            
             if (serverTime > -1) {
-                console.log(`${time}- ${serverTime} = ${time - serverTime}`);
+                //console.log(`${time}- ${serverTime} = ${time - serverTime}`);
                 // if (time - serverTime < 10) 
                 if (serverTime != previousServerTime)
                     setTime(serverTime);
@@ -58,9 +85,10 @@ export const Timer = () => {
                 setTime(time + 1);
         }, 1000);
         return () => clearInterval(timer);
-    }, [time, serverTime]);
+    }, [time, serverTime, active]);
 
     const formatTime = () => {
+        console.log(time);
         const date = new Date(1970, 0, 1, 0, 0, time);
 
         if (displayStyle === TimeState.ROMAN) {
@@ -76,11 +104,18 @@ export const Timer = () => {
             return date.toLocaleTimeString();
     }
 
-    if ((state.puzzleId == "start")||(state.puzzleId=="finish"))
+    const pauseGame = async () => {
+        const gameState = await engine.pauseGame(state.playerId);
+        dispatch({ type: 'setStatus', value: gameState.status });
+    }
+
+    if ((state.puzzleId == "start") || (state.puzzleId == "finish"))
         return <React.Fragment />
 
     return (
-        <TitleBar><span onClick={switchDisplay}>{formatTime()}</span></TitleBar>
+        <TitleBar><div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}><span onClick={switchDisplay}>{formatTime()}</span>{hover && state.status == Status.PLAYING && <span onClick={pauseGame} className={classes.playpause}>
+            II
+</span>}</div></TitleBar>
     )
 
 }

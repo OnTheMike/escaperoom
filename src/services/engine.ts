@@ -42,7 +42,24 @@ const GAME_STATE=gql`mutation GameState($playerId:String!) {
         playerId,
         puzzleId,
         elapsedTime,
-        openedHints
+        openedHints,
+        hints,
+        wrongAnswers,
+        status
+    }
+  }`;
+
+const PAUSE_GAME=gql`mutation PauseGame($playerId:String!) {
+    pauseGame(playerId: $playerId) {
+        elapsedTime
+        status
+    }
+  }`;
+
+const CONTINUE_GAME=gql`mutation ContinueGame($playerId:String!) {
+    continueGame(playerId: $playerId) {
+        elapsedTime
+        status
     }
   }`;
 
@@ -53,7 +70,6 @@ const client = new ApolloClient({link: createHttpLink({
     cache: new InMemoryCache()
 });
 
-
 export const useFetchPuzzle = async (puzzleId: string) => {
     const response = await client.query({
         query: FETCH_PUZZLE,variables:{gameId: "rome", puzzleId: puzzleId}});
@@ -63,6 +79,30 @@ export const useFetchPuzzle = async (puzzleId: string) => {
         return { puzzleId: "-1", title: "Helaas", body: ["Dood punt bereikt..."],answerType:"DEADEND" };
     }
     return response.data.puzzle;
+}
+
+export const pauseGame= async (playerId: string) => {
+    const result = await client.mutate({
+        mutation: PAUSE_GAME, variables: { playerId: playerId }
+    });
+
+    if (result.errors) {
+        console.log(result.errors);
+    }
+
+    return result.data?.pauseGame;
+}
+
+export const continueGame= async (playerId: string) => {
+    const result = await client.mutate({
+        mutation: CONTINUE_GAME, variables: { playerId: playerId }
+    });
+
+    if (result.errors) {
+        console.log(result.errors);
+    }
+
+    return result.data?.continueGame;
 }
 
 export const gameState = async (playerId: string) => {

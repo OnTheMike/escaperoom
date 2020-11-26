@@ -2,13 +2,15 @@
 
 import React, { createContext, Dispatch, useEffect } from 'react';
 import * as engine from './services/engine';
+import { Status } from './shared/interfaces';
 
 export type GameContextType = {
   playerId: string,
   puzzleId: string,
   openedHints: number,
   elapsedTime: number,
-  existing: boolean
+  existing: boolean,
+  status: string
 
 }
 
@@ -28,7 +30,8 @@ const initialState: GameContextType = {
   playerId: ("playerId" in localStorage) ? localStorage.getItem("playerId") as string : getUUID(),
   openedHints: 0,
   elapsedTime: 0,
-  existing: ("playerId" in localStorage)
+  existing: ("playerId" in localStorage),
+  status: Status.PLAYING
 }
 
 interface Actions {
@@ -54,9 +57,7 @@ export const GameContextProvider = ({ children }: { children: JSX.Element }) => 
       if (state.puzzleId === 'start') {
         if (state.existing) {
           //fetch userData
-          console.log('start loading the existing data');
           const gameState=await engine.gameState(state.playerId);
-          console.log(`gameState: ${JSON.stringify(gameState)}`);
           dispatch({type:'setGameState',value: gameState});
         }
       }
@@ -95,6 +96,12 @@ const reducer = (state: GameContextType, action: Actions) => {
         openedHints: action.value
       }
       break;
+    case 'setStatus':
+      return {
+        ...state,
+        status: action.value
+      }
+      break;
     case 'setElapsedTime':
       return {
         ...state,
@@ -112,6 +119,7 @@ const reducer = (state: GameContextType, action: Actions) => {
       }
       break;
     case 'setGameState':
+      console.log(`setGameState: ${JSON.stringify(action.value)}`);
       return {
         ...action.value
       }

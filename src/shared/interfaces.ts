@@ -13,6 +13,16 @@ export interface NavigationItem {
     puzzleId: string;
 }
 
+export interface GameState {
+    playerId: string;
+	puzzleId: string;
+	status?: string;
+	openedHints?: number;
+	hints?: number;
+	elapsedTime: number;
+	wrongAnswers?: number;
+}
+
 export enum AnswerType {
     NONE="NONE",
     INTRO="INTRO",
@@ -20,4 +30,10 @@ export enum AnswerType {
     START="START",
     FINISH="FINISH",
     DEADEND="DEADEND"
+}
+
+export enum Status {
+    PLAYING="PLAYING",
+    PAUSED="PAUSED",
+    FINISHED="FINISHED"
 }
