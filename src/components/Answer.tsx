@@ -18,13 +18,17 @@ const useStyles = createUseStyles((theme: any) => ({
         borderStyle: "line",
         verticalAlign: 'middle'
     },
-
     input: {
         borderRadius: 15,
         fontSize: 25,
         marginTop: 10,
         height: 40,
-        marginRight: 20
+        marginRight: 20,
+    },
+    inputWrong: {
+        extend: 'input',
+        borderColor: 'red',
+        backgroundColor: 'red'
     }
 }))
 
@@ -48,6 +52,7 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
 
     const onAnswerInput = (event:any) => {
         setAnswer(event.target.value);
+        setAnswerState('');
     }
 
     const checkAnswer = async () => {
@@ -91,7 +96,7 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
             break;
         default:
             //answerInput = <div className={classes.answer}><input className={classes.input} onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
-            answerInput = <div className={classes.answer}><input className={classes.input} onChange={onAnswerInput} value={answer} /><Button onClick={checkAnswer}>Check</Button></div>;
+            answerInput = <div className={classes.answer}><input className={answerState=="INCORRECT"?classes.inputWrong:classes.input} onChange={onAnswerInput} value={answer} /><Button onClick={checkAnswer}>Check</Button></div>;
             break;
     }
 

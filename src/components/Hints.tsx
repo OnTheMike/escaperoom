@@ -12,36 +12,25 @@ type HintsProps =
 
 const useStyles = createUseStyles((theme:any) => ({
     hintsContainer:{
-        marginLeft: theme.marginLeft
+        marginLeft: theme.marginLeft,
+        marginTop: theme.marginTop
     },
-    collapsed: {
-        display: 'none'
+    hint: {
+        float:'left'
     },
-    open: {
-        display: 'block'
-    },
-    hintButton:{
-        color: 'white',
-        fontFamily: theme.fontFamily,
-        backgroundColor: theme.primaryColor,
-        letterSpacing: theme.letterSpacing,
-        marginTop: theme.marginTop + 20,
-        fontSize: 15,
-        paddingTop: 4,
-        paddingBottom: 4,
-        paddingLeft: 10,
-        paddingRight: 10,
-        borderRadius: 15,
-        float: 'left',
-        marginRight: 20
-    },
-    openhint: {
-        extend: 'hintButton'
-    },
-    closedhint:
+    hintNumber:
     {
-        extend: 'hintButton',
-        opacity: 0.4
+    extend:'hint',
+      marginRight:5  
+    },
+    blurred:
+    {
+        extend: 'hint',
+        filter: `blur(3px)`,
+        '-webkit-filter': 'blur(3px)'
+    },
+    hintContainer: {
+        clear:'both'
     }
 
 }))
@@ -58,8 +47,6 @@ export const Hints = ({ source }: HintsProps) => {
             //TODO: register opening the hint
             engine.registerHint(state.playerId, state.openedHints+1);
             dispatch({type:'setOpenedHints',value:state.openedHints+1});
-            //event.currentTarget.nextElementSibling!.className = classes.open;
-            //event.currentTarget.className=classes.openhint;
         }
     }
 
@@ -67,17 +54,10 @@ export const Hints = ({ source }: HintsProps) => {
         <React.Fragment>
             <TitleBar>hints</TitleBar>
             <div className={classes.hintsContainer}>
-            {source.length>0&&<span>Hints kunnen alleen op volgorde geopend worden</span>}
             {source.map((value, index) => {
-                return <span>
-                    <button className={index<state.openedHints?classes.openhint:classes.closedhint} data-key={index + 1} onClick={openHint}>hint {index + 1}</button>
-                    </span>
-            })}
-            {source.map((value, index) => {
-                return <div key={index}>
-                    <div className={index<state.openedHints?classes.open:classes.collapsed}>
-                        <Text source={[value]} />
-                    </div>
+                return <div key={index} className={classes.hintContainer}><span className={classes.hintNumber}>{index+1}.</span>
+                    <span className={index<state.openedHints?classes.hint:classes.blurred} data-key={index + 1} onClick={openHint}>
+                         <Text source={[value]} /></span>
                 </div>
             })}
             </div>

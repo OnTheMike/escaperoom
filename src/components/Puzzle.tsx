@@ -7,13 +7,17 @@ import Hints from './Hints';
 import { PuzzleProps, AnswerType } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
 
-const Answer=React.lazy(() => import('./Answer'));
-const GameStart=React.lazy(() => import('./Start'));
-const Finish=React.lazy(() => import('./Finish'));
-const Navigation=React.lazy(() => import('./Navigation'));
+const Answer = React.lazy(() => import('./Answer'));
+const GameStart = React.lazy(() => import('./Start'));
+const Finish = React.lazy(() => import('./Finish'));
+const Navigation = React.lazy(() => import('./Navigation'));
 
-const useStyles=createUseStyles((theme: any)=> ({
-    title:{
+const useStyles = createUseStyles((theme: any) => ({
+    // title:{
+    //     marginLeft: theme.marginLeft,
+    //     marginTop: theme.marginTop
+    // },
+    textContainer: {
         marginLeft: theme.marginLeft,
         marginTop: theme.marginTop
     }
@@ -24,14 +28,14 @@ const Puzzle = () => {
     const [puzzleData, setData] = React.useState({} as PuzzleProps);
     //const classes = useStyles(useTheme);
     const { state } = useGameContext();
-    const classes=useStyles(useTheme());
-    
+    const classes = useStyles(useTheme());
+
     useEffect(() => {
         (async () => {
             console.log(state.puzzleId);
             console.log(puzzleData.puzzleId);
-            console.log(!((state.puzzleId=="start")&&(state.existing)));
-            if ((state.puzzleId != puzzleData.puzzleId)&&(!((state.puzzleId=="start")&&(state.existing)))){
+            console.log(!((state.puzzleId == "start") && (state.existing)));
+            if ((state.puzzleId != puzzleData.puzzleId) && (!((state.puzzleId == "start") && (state.existing)))) {
                 setLoading(true);
                 setData(await engine.useFetchPuzzle(state.puzzleId));
                 setLoading(false);
@@ -41,19 +45,21 @@ const Puzzle = () => {
     }, [state]);
 
     if (puzzleLoading) {
-        return <h1 className={classes.title}>Puzzel wordt geladen</h1>
+        return <h1 className={classes.textContainer}>Puzzel wordt geladen</h1>
     }
 
     //TODO: resolve the reloading of the the time when switching puzzle
     return (
         <React.Fragment>
-            <h1 className={classes.title}>{puzzleData.title}</h1>
-            <Text source={puzzleData.body ?? []} />
-            {puzzleData.navigation && puzzleData.navigation.length>0 && <Navigation source={puzzleData.navigation} />}
+            <div className={classes.textContainer}>
+                <h1>{puzzleData.title}</h1>
+                <Text source={puzzleData.body ?? []} />
+            </div>
+            {puzzleData.navigation && puzzleData.navigation.length > 0 && <Navigation source={puzzleData.navigation} />}
             {puzzleData.answerType == AnswerType.START && <Suspense fallback="Laden..."><GameStart /></Suspense>}
-            {(puzzleData.answerType != AnswerType.START && puzzleData.answerType != AnswerType.NONE &&puzzleData.answerType!=AnswerType.FINISH) && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} question={puzzleData.question} /></Suspense>}
-            {puzzleData.answerType == AnswerType.FINISH && <Suspense fallback="Laden..."><Finish  /></Suspense>}
-            {puzzleData.hints && puzzleData.hints.length>0 && <Hints source={puzzleData.hints} />}
+            {(puzzleData.answerType != AnswerType.START && puzzleData.answerType != AnswerType.NONE && puzzleData.answerType != AnswerType.FINISH) && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} question={puzzleData.question} /></Suspense>}
+            {puzzleData.answerType == AnswerType.FINISH && <Suspense fallback="Laden..."><Finish /></Suspense>}
+            {puzzleData.hints && puzzleData.hints.length > 0 && <Hints source={puzzleData.hints} />}
         </React.Fragment>
     )
 }

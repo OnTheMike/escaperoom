@@ -110,7 +110,7 @@ export const validatePuzzle = async (puzzleId: string, answer: string, playerId:
             gameId: "rome",
             playerId: playerId,
             puzzleId: puzzleId,
-            answer: answer
+            answer: answer.toLowerCase()
         }
     });
 

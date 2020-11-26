@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import injectSheet, { ThemeProvider, useTheme } from 'react-jss';
+import injectSheet, { createUseStyles, ThemeProvider, useTheme } from 'react-jss';
 import { Header } from './components/Header';
 import Timer from './components/Timer';
 import { GameContextProvider, useGameContext } from './GameContext';
@@ -32,14 +32,15 @@ const styles = {
       border: 0,
       outline: 0,
       verticalAlign: 'baseline',
-      background: 'transparent'
+      background: 'transparent',
+      height:'100%'
     },
     body: {
       margin: 0,
       padding: 0,
       position: 'static',
       overflowY: 'auto',
-      backgroundImage: `url('/images/rome_bg.jpg')`
+      height:'100%'
     },
     'h1, h2, h3, h4, h5, h6, p, span, ul, li': {
       margin: 0,
@@ -78,9 +79,34 @@ const styles = {
   }
 }
 
+const useStyles = createUseStyles(() => ({
+  // title:{
+  //     marginLeft: theme.marginLeft,
+  //     marginTop: theme.marginTop
+  // },
+ siteContainer:
+ {
+   borderLeftWidth:2,
+   borderLeftStyle:'solid',
+   borderLeftColor:'lightgrey',
+   borderRightWidth:1,
+   borderRightStyle:'solid',
+   borderRightColor:'lightgrey',
+   width:1024,
+   marginLeft:'auto',
+   marginRight: 'auto',
+   height: '100%',
+   backgroundImage: `url('/images/rome_bg.jpg')`,
+   paddingTop:15
+ }
+}))
+
 function App() {
+  const classes=useStyles();
+
   return (
     <ThemeProvider theme={theme}>
+      <div className={classes.siteContainer}>
       <Header />
       <Suspense fallback="Loading escaperoom">
         <GameContextProvider>
@@ -90,6 +116,7 @@ function App() {
           </React.Fragment>
         </GameContextProvider>
       </Suspense>
+      </div>
     </ThemeProvider>
   );
 }

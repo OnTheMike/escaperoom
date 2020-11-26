@@ -16,8 +16,8 @@ type TextProps =
 
 const useStyles = createUseStyles((theme: any)=> ({
     textBox:{
-        marginLeft: theme.marginLeft,
-        marginTop: theme.marginTop,
+        //marginLeft: theme.marginLeft,
+        //marginTop: theme.marginTop,
         '& blockquote':{
             fontFamily: theme.fontFamily,
             fontSize: 30
