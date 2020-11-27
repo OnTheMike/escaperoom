@@ -27,8 +27,10 @@ const useStyles = createUseStyles((theme: any) => ({
     },
     inputWrong: {
         extend: 'input',
-        borderColor: 'red',
-        backgroundColor: 'red'
+        //borderColor: 'red',
+        borderColor: theme.primaryColor,
+        borderWidth:4,
+        //color:'white'
     }
 }))
 
@@ -110,7 +112,7 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
             answerResponse = <h2>Ja, je antwoord is goed!</h2>;
             break;
         case "INCORRECT":
-            answerResponse = <h2>Je antwoord is fout!</h2>;
+            answerResponse = <h2>Dit is niet het goede antwoord!</h2>;
             break;
     }
 

@@ -1,12 +1,21 @@
 import React, { useEffect } from 'react';
+import { createUseStyles, useTheme } from 'react-jss';
 import { useGameContext } from '../GameContext';
 import * as engine from '../services/engine';
 import { GameState } from '../shared/interfaces';
+
+const useStyles=createUseStyles((theme:any)=> ({
+    finishContainer: {
+        marginLeft: theme.marginLeft
+    }
+}));
 
 const Finish = () => {
     const { state } = useGameContext();
     const [gameState, setGameState] = React.useState<GameState>({ playerId: "", elapsedTime: 0, puzzleId: "" });
     const [elapsedTime, setElapsedTime] = React.useState("");
+
+    const classes=useStyles(useTheme());
 
     useEffect(() => {
         (async () => {
@@ -19,7 +28,7 @@ const Finish = () => {
     }, []);
 
 
-    return <div>
+    return <div className={classes.finishContainer}>
         <div>{elapsedTime}</div>
         <div>Gebruikte hints: {gameState.hints}</div>
         <div>Foutieve antwoorden: {gameState.wrongAnswers}</div>

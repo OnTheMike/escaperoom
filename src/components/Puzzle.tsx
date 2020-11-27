@@ -21,6 +21,9 @@ const useStyles = createUseStyles((theme: any) => ({
     textContainer: {
         marginLeft: theme.marginLeft,
         marginTop: theme.marginTop
+    },
+    header: {
+        marginBottom: 15
     }
 }))
 
@@ -51,21 +54,21 @@ const Puzzle = () => {
 
     if (state.status == Status.PAUSED) {
         return <div className={classes.textContainer}>
-            <h1 >Spel gepauzeerd</h1>
+            <h1 className={classes.header}>Je spel is gepauzeerd</h1>
             <Button onClick={continueGame}>Verder spelen</Button>
         </div>
 
     }
 
     if (puzzleLoading) {
-        return <h1 className={classes.textContainer}>Puzzel wordt geladen</h1>
+        return <div className={classes.textContainer}><h1 className={classes.header}>Puzzel wordt geladen</h1></div>
     }
 
     //TODO: resolve the reloading of the the time when switching puzzle
     return (
         <React.Fragment>
             <div className={classes.textContainer}>
-                <h1>{puzzleData.title}</h1>
+                <h1 className={classes.header}>{puzzleData.title}</h1>
                 <Text source={puzzleData.body ?? []} />
             </div>
             {puzzleData.navigation && puzzleData.navigation.length > 0 && <Navigation source={puzzleData.navigation} />}

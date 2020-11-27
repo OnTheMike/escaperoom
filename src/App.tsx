@@ -33,15 +33,15 @@ const styles = {
       outline: 0,
       verticalAlign: 'baseline',
       background: 'transparent',
-      height:'100%'
+      height: '100%'
     },
     body: {
       margin: 0,
       padding: 0,
       position: 'static',
       overflowY: 'auto',
-      height:'100%',
-      backgroundColor:'#efefef'
+      height: '100%',
+      backgroundColor: '#efefef'
     },
     'h1, h2, h3, h4, h5, h6, p, span, ul, li': {
       margin: 0,
@@ -85,38 +85,40 @@ const useStyles = createUseStyles(() => ({
   //     marginLeft: theme.marginLeft,
   //     marginTop: theme.marginTop
   // },
- siteContainer:
- {
-   borderLeftWidth:2,
-   borderLeftStyle:'solid',
-   borderLeftColor:'lightgrey',
-   borderRightWidth:1,
-   borderRightStyle:'solid',
-   borderRightColor:'lightgrey',
-   width:1024,
-   marginLeft:'auto',
-   marginRight: 'auto',
-   height: '100%',
-   backgroundImage: `url('/images/rome_bg.jpg')`,
-   paddingTop:15
- }
+  siteContainer:
+  {
+    borderLeftWidth: 2,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'lightgrey',
+    borderRightWidth: 1,
+    borderRightStyle: 'solid',
+    borderRightColor: 'lightgrey',
+    width: 1024,
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    minHeight: '100%',
+    backgroundImage: `url('/images/rome_bg.jpg')`,
+    //backgroundAttachment: 'fixed',
+    paddingTop: 15,
+    paddingBottom: 15
+  }
 }))
 
 function App() {
-  const classes=useStyles();
+  const classes = useStyles();
 
   return (
     <ThemeProvider theme={theme}>
       <div className={classes.siteContainer}>
-      <Header />
-      <Suspense fallback="Loading escaperoom">
-        <GameContextProvider>
-          <React.Fragment>
-            <Timer />
-            <Puzzle />
-          </React.Fragment>
-        </GameContextProvider>
-      </Suspense>
+        <Header />
+        <Suspense fallback="Loading escaperoom">
+          <GameContextProvider>
+            <React.Fragment>
+              <Timer />
+              <Puzzle />
+            </React.Fragment>
+          </GameContextProvider>
+        </Suspense>
       </div>
     </ThemeProvider>
   );
