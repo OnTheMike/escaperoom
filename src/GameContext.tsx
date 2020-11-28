@@ -81,7 +81,7 @@ const reducer = (state: GameContextType, action: Actions) => {
         playerId: action.value
       };
     case 'setPuzzleId':
-      if (action.value != state.puzzleId)
+      if (action.value !== state.puzzleId)
         return {
           ...state,
           puzzleId: action.value,

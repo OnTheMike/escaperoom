@@ -1,7 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import * as engine from '../services/engine';
 import { createUseStyles, useTheme } from 'react-jss';
-import { AnswerType } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
 import Button from './Button';
 
@@ -24,6 +23,16 @@ export const Start = () => {
     const { state, dispatch } = useGameContext();
     const classes = useStyles(useTheme());
 
+    const onNameInput = (event:any) => {
+        setName(event.target.value);
+    }
+
+    const onKeyDown = (event:any) => {
+        console.log(event.key);
+        if(event.key==="Enter")
+            startGame();
+    }
+
     const startGame = async () => {
         //start the game
         console.log("Start the game");
@@ -35,7 +44,7 @@ export const Start = () => {
     }
 
     return (
-        <div className={classes.answer}>Kies een naam: <input className={classes.input} onChange={(e: any) => setName(e.target.value)} /><Button onClick={() => startGame()}>Start spel</Button></div>
+        <div className={classes.answer}>Kies een naam: <input className={classes.input} onChange={(e: any) => setName(e.target.value)} onKeyDown={onKeyDown} /><Button onClick={() => startGame()}>Start spel</Button></div>
     )
 }
 

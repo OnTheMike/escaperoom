@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import * as engine from '../services/engine';
 import { createUseStyles, useTheme } from 'react-jss';
 import { AnswerType } from '../shared/interfaces';
@@ -29,7 +29,7 @@ const useStyles = createUseStyles((theme: any) => ({
         extend: 'input',
         //borderColor: 'red',
         borderColor: theme.primaryColor,
-        borderWidth:4,
+        borderWidth:6,
         //color:'white'
     }
 }))
@@ -40,21 +40,27 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
     const { state, dispatch } = useGameContext();
     const classes = useStyles(useTheme());
 
-    const startGame = async () => {
-        //start the game
-        console.log("Start the game");
-        const result = await engine.startGame(state.playerId, answer);
+    // const startGame = async () => {
+    //     //start the game
+    //     console.log("Start the game");
+    //     const result = await engine.startGame(state.playerId, answer);
 
-        if (result && result.nextPuzzleId) {
-            dispatch({ type: 'setPuzzleId', value: result.nextPuzzleId });
-        }
-        setAnswer('');
+    //     if (result && result.nextPuzzleId) {
+    //         dispatch({ type: 'setPuzzleId', value: result.nextPuzzleId });
+    //     }
+    //     setAnswer('');
 
-    }
+    // }
 
     const onAnswerInput = (event:any) => {
         setAnswer(event.target.value);
         setAnswerState('');
+    }
+
+    const onKeyDown = (event:any) => {
+        console.log(event.key);
+        if(event.key==="Enter")
+            checkAnswer();
     }
 
     const checkAnswer = async () => {
@@ -98,7 +104,7 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
             break;
         default:
             //answerInput = <div className={classes.answer}><input className={classes.input} onChange={(e: any) => setAnswer(e.target.value)} /><Button onClick={checkAnswer}>Check</Button></div>;
-            answerInput = <div className={classes.answer}><input className={answerState=="INCORRECT"?classes.inputWrong:classes.input} onChange={onAnswerInput} value={answer} /><Button onClick={checkAnswer}>Check</Button></div>;
+            answerInput = <div className={classes.answer}><input className={answerState==="INCORRECT"?classes.inputWrong:classes.input} onKeyDown={onKeyDown} onChange={onAnswerInput} value={answer} /><Button onClick={checkAnswer}>Check</Button></div>;
             break;
     }
 
@@ -118,10 +124,10 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
 
     return (
         <React.Fragment>
-            {answerType != AnswerType.NEXT && <TitleBar>Opdracht</TitleBar>}
+            {answerType !== AnswerType.NEXT && <TitleBar>Opdracht</TitleBar>}
 
             <div className={classes.answerBox}>
-                {question != null && <h2>{question}</h2>}
+                {question !== null && <h2>{question}</h2>}
                 {answerInput}
                 {answerResponse}
             </div>

@@ -25,11 +25,11 @@ const Finish = () => {
             setGameState(gState);
             setElapsedTime(new Date(1970, 0, 1, 0, 0, gState.elapsedTime).toLocaleTimeString());
         })()
-    }, []);
+    }, [state]);
 
 
     return <div className={classes.finishContainer}>
-        <div>{elapsedTime}</div>
+        <div>Gebruikte tijd: {elapsedTime}</div>
         <div>Gebruikte hints: {gameState.hints}</div>
         <div>Foutieve antwoorden: {gameState.wrongAnswers}</div>
     </div>

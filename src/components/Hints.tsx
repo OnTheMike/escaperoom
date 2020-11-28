@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { createUseStyles } from 'react-jss';
 import { useGameContext } from '../GameContext';
 import { Text } from './Text';
@@ -43,7 +43,7 @@ export const Hints = ({ source }: HintsProps) => {
         event.preventDefault();
 
         //only open the hint if the previous one is already opened
-        if (event.currentTarget.dataset.key && (+event.currentTarget.dataset.key) - state.openedHints == 1) {
+        if (event.currentTarget.dataset.key && (+event.currentTarget.dataset.key) - state.openedHints === 1) {
             //TODO: register opening the hint
             engine.registerHint(state.playerId, state.openedHints+1);
             dispatch({type:'setOpenedHints',value:state.openedHints+1});

@@ -13,7 +13,7 @@ const useStyles= createUseStyles((theme:any) => ({
 
 const Navigation = ({ source }: { source: NavigationItem[] }) => {
     const classes=useStyles(useTheme());
-    const { state, dispatch } = useGameContext();
+    const { dispatch } = useGameContext();
 
     const loadPuzzle = (nextPuzzleId: string) => {
         dispatch({ type: 'setPuzzleId', value: nextPuzzleId });

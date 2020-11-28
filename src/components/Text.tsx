@@ -1,4 +1,4 @@
-import React, { Suspense, useEffect } from 'react';
+import React, { Suspense } from 'react';
 import ReactMarkdown from 'react-markdown';
 // @ts-ignore
 //import InnerImageZoom from 'react-inner-image-zoom';

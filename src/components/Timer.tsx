@@ -1,6 +1,3 @@
-import { ENGINE_METHOD_ALL } from 'constants';
-import { create } from 'domain';
-import { STATUS_CODES } from 'http';
 import React, { useEffect } from 'react';
 import { createUseStyles } from 'react-jss';
 import { useGameContext } from '../GameContext';
@@ -55,16 +52,16 @@ export const Timer = () => {
 
     useEffect(() => {
         //when state is updated reset time
-        console.log('setting serverTime and active');
-        console.log(state.status);
+        //console.log('setting serverTime and active');
+        //console.log(state.status);
         setServerTime(state.elapsedTime);
-        setActive(state.status == Status.PLAYING);
+        setActive(state.status === Status.PLAYING);
     }, [state]);
 
     useEffect(() => {
         const timer = setInterval(() => {
             if (!active) {
-                if(time==0)
+                if(time===0)
                     setTime(serverTime);
                 return;
             }
@@ -72,7 +69,7 @@ export const Timer = () => {
             if (serverTime > -1) {
                 //console.log(`${time}- ${serverTime} = ${time - serverTime}`);
                 // if (time - serverTime < 10) 
-                if (serverTime != previousServerTime)
+                if (serverTime !== previousServerTime)
                     setTime(serverTime);
                 else
                     setTime(time + 1);
@@ -88,7 +85,7 @@ export const Timer = () => {
     }, [time, serverTime, active]);
 
     const formatTime = () => {
-        console.log(time);
+        //console.log(time);
         const date = new Date(1970, 0, 1, 0, 0, time);
 
         if (displayStyle === TimeState.ROMAN) {
@@ -109,11 +106,11 @@ export const Timer = () => {
         dispatch({ type: 'setStatus', value: gameState.status });
     }
 
-    if ((state.puzzleId == "start") || (state.puzzleId == "finish"))
+    if ((state.puzzleId === "start") || (state.puzzleId === "finish"))
         return <React.Fragment />
 
     return (
-        <TitleBar><div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}><span onClick={switchDisplay}>{formatTime()}</span>{hover && state.status == Status.PLAYING && <span onClick={pauseGame} className={classes.playpause}>
+        <TitleBar><div onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}><span onClick={switchDisplay}>{formatTime()}</span>{hover && state.status === Status.PLAYING && <span onClick={pauseGame} className={classes.playpause}>
             II
 </span>}</div></TitleBar>
     )

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { createUseStyles, useTheme } from 'react-jss';
 
 const useStyles = createUseStyles((theme: any) => ({

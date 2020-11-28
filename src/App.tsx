@@ -1,8 +1,8 @@
 import React, { Suspense } from 'react';
-import injectSheet, { createUseStyles, ThemeProvider, useTheme } from 'react-jss';
+import injectSheet, { createUseStyles, ThemeProvider } from 'react-jss';
 import { Header } from './components/Header';
 import Timer from './components/Timer';
-import { GameContextProvider, useGameContext } from './GameContext';
+import { GameContextProvider } from './GameContext';
 
 const Puzzle = React.lazy(() => import('./components/Puzzle'));
 

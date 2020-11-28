@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect } from 'react';
 import * as engine from '../services/engine';
-import { createUseStyles, ThemeProvider, useTheme } from 'react-jss';
+import { createUseStyles, useTheme } from 'react-jss';
 import Text from './Text';
 import Hints from './Hints';
 
@@ -39,20 +39,20 @@ const Puzzle = () => {
             // console.log(state.puzzleId);
             // console.log(puzzleData.puzzleId);
             // console.log(!((state.puzzleId == "start") && (state.existing)));
-            if ((state.puzzleId != puzzleData.puzzleId) && (!((state.puzzleId == "start") && (state.existing)))) {
+            if ((state.puzzleId !== puzzleData.puzzleId) && (!((state.puzzleId === "start") && (state.existing)))) {
                 setLoading(true);
                 setData(await engine.useFetchPuzzle(state.puzzleId));
                 setLoading(false);
             }
         })()
-    }, [state]);
+    }, [state, puzzleData]);
 
     const continueGame = async () => {
         const gameState = await engine.continueGame(state.playerId);
         dispatch({ type: 'setStatus', value: gameState.status });
     }
 
-    if (state.status == Status.PAUSED) {
+    if (state.status === Status.PAUSED) {
         return <div className={classes.textContainer}>
             <h1 className={classes.header}>Je spel is gepauzeerd</h1>
             <Button onClick={continueGame}>Verder spelen</Button>
@@ -72,9 +72,9 @@ const Puzzle = () => {
                 <Text source={puzzleData.body ?? []} />
             </div>
             {puzzleData.navigation && puzzleData.navigation.length > 0 && <Navigation source={puzzleData.navigation} />}
-            {puzzleData.answerType == AnswerType.START && <Suspense fallback="Laden..."><GameStart /></Suspense>}
-            {(puzzleData.answerType != AnswerType.START && puzzleData.answerType != AnswerType.NONE && puzzleData.answerType != AnswerType.FINISH) && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} question={puzzleData.question} /></Suspense>}
-            {puzzleData.answerType == AnswerType.FINISH && <Suspense fallback="Laden..."><Finish /></Suspense>}
+            {puzzleData.answerType === AnswerType.START && <Suspense fallback="Laden..."><GameStart /></Suspense>}
+            {(puzzleData.answerType !== AnswerType.START && puzzleData.answerType !== AnswerType.NONE && puzzleData.answerType !== AnswerType.FINISH) && <Suspense fallback="Laden..."><Answer answerType={puzzleData.answerType} question={puzzleData.question} /></Suspense>}
+            {puzzleData.answerType === AnswerType.FINISH && <Suspense fallback="Laden..."><Finish /></Suspense>}
             {puzzleData.hints && puzzleData.hints.length > 0 && <Hints source={puzzleData.hints} />}
         </React.Fragment>
     )
