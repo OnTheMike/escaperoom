@@ -16,8 +16,6 @@ type TextProps =
 
 const useStyles = createUseStyles((theme: any)=> ({
     textBox:{
-        //marginLeft: theme.marginLeft,
-        //marginTop: theme.marginTop,
         '& blockquote':{
             fontFamily: theme.fontFamily,
             fontSize: 30
@@ -25,17 +23,25 @@ const useStyles = createUseStyles((theme: any)=> ({
         '& p': {
             width:600,
             marginBottom: 20
-        }
+        },
+        fontSize: theme.fontSize
     },
     image: {
         maxWidth: window.innerWidth / 2,
         objectFit: 'contain'
+    },
+    link: {
+        color: theme.primaryColor,
+        fontWeight: 'bold'
     }
 }))
 
 export const Text = React.memo(({ source }: TextProps) => {
     const classes = useStyles();
     const renderers = {
+        link:({href, children}:{href:string, children:any}) => (
+        <a href={href} className={classes.link} target="_blank">{children}</a>
+        ),
         image: ({
             alt,
             src,

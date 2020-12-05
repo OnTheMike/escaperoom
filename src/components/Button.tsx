@@ -7,6 +7,7 @@ const useStyles = createUseStyles((theme:any) => ({
         borderRadius: 40,
         paddingLeft: 20,
         paddingRight: 20,
+        marginRight: 20,
         height: 40,
         color: 'white',
         border: 0,

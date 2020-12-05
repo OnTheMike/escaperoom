@@ -9,6 +9,7 @@ const Puzzle = React.lazy(() => import('./components/Puzzle'));
 const theme = {
   primaryColor: '#8F4848',
   fontFamily: 'Praetorium',
+  fontSize: 20,
   marginLeft: 20,
   marginTop: 30,
   letterSpacing: `0.10em !important`
@@ -43,10 +44,10 @@ const styles = {
       height: '100%',
       backgroundColor: '#efefef'
     },
-    'h1, h2, h3, h4, h5, h6, p, span, ul, li': {
-      margin: 0,
-      padding: 0
-    },
+    // 'h1, h2, h3, h4, h5, h6, p, span, ul, li': {
+    //   margin: 0,
+    //   padding: 0
+    // },
     svg: {
       display: 'block'
     },

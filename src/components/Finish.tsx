@@ -3,6 +3,7 @@ import { createUseStyles, useTheme } from 'react-jss';
 import { useGameContext } from '../GameContext';
 import * as engine from '../services/engine';
 import { GameState } from '../shared/interfaces';
+import TextArea from './TextArea';
 
 const useStyles=createUseStyles((theme:any)=> ({
     finishContainer: {
@@ -28,11 +29,14 @@ const Finish = () => {
     }, [state]);
 
 
-    return <div className={classes.finishContainer}>
+    return <React.Fragment>
+    <div className={classes.finishContainer}>
         <div>Gebruikte tijd: {elapsedTime}</div>
         <div>Gebruikte hints: {gameState.hints}</div>
         <div>Foutieve antwoorden: {gameState.wrongAnswers}</div>
     </div>
+    <TextArea title="Donatie" puzzleId="donation" />
+    </React.Fragment>
 }
 
 export default Finish;

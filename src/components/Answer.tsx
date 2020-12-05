@@ -12,7 +12,8 @@ const useStyles = createUseStyles((theme: any) => ({
         marginLeft: theme.marginLeft,
         '& h2':{
             fontSize: 15
-        }
+        },
+        fontSize: theme.fontSize
     },
     answer: {
         borderStyle: "line",
@@ -24,6 +25,7 @@ const useStyles = createUseStyles((theme: any) => ({
         marginTop: 10,
         height: 40,
         marginRight: 20,
+        paddingLeft: 10
     },
     inputWrong: {
         extend: 'input',

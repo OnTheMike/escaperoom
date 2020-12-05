@@ -8,6 +8,7 @@ import { PuzzleProps, AnswerType, Status } from '../shared/interfaces';
 import { useGameContext } from '../GameContext';
 import Button from './Button';
 
+const TextArea = React.lazy(() => import('./TextArea'));
 const Answer = React.lazy(() => import('./Answer'));
 const GameStart = React.lazy(() => import('./Start'));
 const Finish = React.lazy(() => import('./Finish'));
@@ -53,10 +54,15 @@ const Puzzle = () => {
     }
 
     if (state.status === Status.PAUSED) {
-        return <div className={classes.textContainer}>
+        return <React.Fragment><div className={classes.textContainer}>
             <h1 className={classes.header}>Je spel is gepauzeerd</h1>
             <Button onClick={continueGame}>Verder spelen</Button>
-        </div>
+            </div>
+            <Suspense fallback={null}>
+                <TextArea title="Donatie" puzzleId="donation" />
+            </Suspense>
+            </React.Fragment>
+        
 
     }
 
