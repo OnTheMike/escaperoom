@@ -38,13 +38,13 @@ const Puzzle = () => {
         (async () => {
             if ((state.puzzleId !== puzzleData.puzzleId) && (!((state.puzzleId === "start") && (state.existing)))) {
                 setLoading(true);
-                const newPuzzleData=await engine.useFetchPuzzle(state.puzzleId);
+                const newPuzzleData = await engine.useFetchPuzzle(state.puzzleId);
                 setData(newPuzzleData);
-                
+
                 //@ts-ignore
                 gtag('event', 'page_view', {
                     page_title: newPuzzleData.title
-                  })
+                })
 
                 setLoading(false);
             }
@@ -57,14 +57,19 @@ const Puzzle = () => {
     }
 
     if (state.status === Status.PAUSED) {
+        //@ts-ignore
+        gtag('event', 'page_view', {
+            page_title: "PAUSED"
+        })
+
         return <React.Fragment><div className={classes.textContainer}>
             <h1 className={classes.header}>Je spel is gepauzeerd</h1>
             <Button onClick={continueGame}>Verder spelen</Button>
-            </div>
+        </div>
             <Suspense fallback={null}>
                 <TextArea title="Donatie" puzzleId="donation" />
             </Suspense>
-            </React.Fragment>
+        </React.Fragment>
     }
 
     if (puzzleLoading) {
