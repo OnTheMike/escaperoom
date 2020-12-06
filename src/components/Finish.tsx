@@ -7,7 +7,11 @@ import TextArea from './TextArea';
 
 const useStyles=createUseStyles((theme:any)=> ({
     finishContainer: {
-        marginLeft: theme.marginLeft
+        marginLeft: theme.marginLeft,
+        fontSize: 30
+    },
+    valueSpan: {
+        fontFamily: theme.fontFamily
     }
 }));
 
@@ -31,9 +35,9 @@ const Finish = () => {
 
     return <React.Fragment>
     <div className={classes.finishContainer}>
-        <div>Gebruikte tijd: {elapsedTime}</div>
-        <div>Gebruikte hints: {gameState.hints}</div>
-        <div>Foutieve antwoorden: {gameState.wrongAnswers}</div>
+        <div>Gebruikte tijd: <span className={classes.valueSpan}>{elapsedTime}</span></div>
+        <div>Gebruikte hints: <span className={classes.valueSpan}>{gameState.hints}</span></div>
+        <div>Foutieve antwoorden: <span className={classes.valueSpan}>{gameState.wrongAnswers}</span></div>
     </div>
     <TextArea title="Donatie" puzzleId="donation" />
     </React.Fragment>

@@ -42,7 +42,8 @@ const styles = {
       position: 'static',
       overflowY: 'auto',
       height: '100%',
-      backgroundColor: '#efefef'
+      backgroundColor: '#efefef',
+      fontFamiliy: 'Verdana'
     },
     // 'h1, h2, h3, h4, h5, h6, p, span, ul, li': {
     //   margin: 0,

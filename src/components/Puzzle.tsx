@@ -31,18 +31,21 @@ const useStyles = createUseStyles((theme: any) => ({
 const Puzzle = () => {
     const [puzzleLoading, setLoading] = React.useState(true);
     const [puzzleData, setData] = React.useState({} as PuzzleProps);
-    //const classes = useStyles(useTheme);
     const { state, dispatch } = useGameContext();
     const classes = useStyles(useTheme());
 
     useEffect(() => {
         (async () => {
-            // console.log(state.puzzleId);
-            // console.log(puzzleData.puzzleId);
-            // console.log(!((state.puzzleId == "start") && (state.existing)));
             if ((state.puzzleId !== puzzleData.puzzleId) && (!((state.puzzleId === "start") && (state.existing)))) {
                 setLoading(true);
-                setData(await engine.useFetchPuzzle(state.puzzleId));
+                const newPuzzleData=await engine.useFetchPuzzle(state.puzzleId);
+                setData(newPuzzleData);
+                
+                //@ts-ignore
+                gtag('event', 'page_view', {
+                    page_title: newPuzzleData.title
+                  })
+
                 setLoading(false);
             }
         })()
@@ -62,15 +65,12 @@ const Puzzle = () => {
                 <TextArea title="Donatie" puzzleId="donation" />
             </Suspense>
             </React.Fragment>
-        
-
     }
 
     if (puzzleLoading) {
         return <div className={classes.textContainer}><h1 className={classes.header}>Puzzel wordt geladen</h1></div>
     }
 
-    //TODO: resolve the reloading of the the time when switching puzzle
     return (
         <React.Fragment>
             <div className={classes.textContainer}>

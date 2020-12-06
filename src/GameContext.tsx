@@ -64,6 +64,15 @@ export const GameContextProvider = ({ children }: { children: JSX.Element }) => 
       else
         localStorage.setItem("playerId", state.playerId);
 
+      //initialize Google
+      //@ts-ignore
+      gtag('js', new Date());
+      //@ts-ignore
+      gtag('config', 'G-4HK39W01HN', {
+        client_storage: 'none',
+        client_id: state.playerId,
+        send_page_view: false
+      });
       console.log(JSON.stringify(state));
     })()
   }, [state]);

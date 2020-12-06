@@ -143,8 +143,6 @@ export const registerHint = async (playerId: string, openedHints: number) => {
 }
 
 export const validatePuzzle = async (puzzleId: string, answer: string, playerId: string) => {
-
-
     const result = await client.mutate({
         mutation: VALIDATE_ANSWER, variables: {
             gameId: "rome",

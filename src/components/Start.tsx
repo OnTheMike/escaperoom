@@ -4,6 +4,7 @@ import { createUseStyles, useTheme } from 'react-jss';
 import { useGameContext } from '../GameContext';
 import Button from './Button';
 import TextArea from './TextArea';
+import TitleBar from './TitleBar';
 
 const useStyles = createUseStyles((theme:any) => ({
     answer: {
