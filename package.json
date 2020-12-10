@@ -12,12 +12,12 @@
     "@types/react": "^16.9.53",
     "@types/react-dom": "^16.9.0",
     "graphql": "^15.3.0",
-    "react": "^16.14.0",
-    "react-dom": "^16.14.0",
+    "react": "17.0.0",
+    "react-dom": "17.0.0",
     "react-inner-image-zoom": "^1.1.1",
     "react-jss": "^10.4.0",
     "react-markdown": "^4.3.1",
-    "react-scripts": "3.4.3",
+    "react-scripts": "4.0.0",
     "typescript": "~4.0.3"
   },
   "scripts": {
@@ -42,6 +42,7 @@
     ]
   },
   "devDependencies": {
-    "@types/react-helmet": "^6.1.0"
+    "@babel/core": "^7.9.0",
+    "@babel/preset-react": "^7.9.0"
   }
 }
