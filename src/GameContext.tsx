@@ -53,29 +53,32 @@ export const GameContextProvider = ({ children }: { children: JSX.Element }) => 
 
   useEffect(() => {
     (async () => {
-      //localStorage.setItem("gameContext", JSON.stringify(state));
       if (state.puzzleId === 'start') {
         if (state.existing) {
           //fetch userData
-          const gameState=await engine.gameState(state.playerId);
-          dispatch({type:'setGameState',value: gameState});
+          const gameState = await engine.gameState(state.playerId);
+          dispatch({ type: 'setGameState', value: gameState });
         }
       }
       else
         localStorage.setItem("playerId", state.playerId);
 
-      //initialize Google
-      //@ts-ignore
-      gtag('js', new Date());
-      //@ts-ignore
-      gtag('config', 'G-4HK39W01HN', {
-        client_storage: 'none',
-        client_id: state.playerId,
-        send_page_view: false
-      });
       console.log(JSON.stringify(state));
     })()
   }, [state]);
+
+  //only initialize Google once
+  useEffect(() => {
+    //initialize Google
+    //@ts-ignore
+    gtag('js', new Date());
+    //@ts-ignore
+    gtag('config', 'G-4HK39W01HN', {
+      client_storage: 'none',
+      client_id: state.playerId,
+      send_page_view: false
+    });
+  }, []);
 
   return (
     <GameContext.Provider value={{ state, dispatch }}> { children}</GameContext.Provider>
@@ -118,13 +121,13 @@ const reducer = (state: GameContextType, action: Actions) => {
       }
       break;
     case 'reset':
-
       return {
         puzzleId: "start",
         playerId: getUUID(),
         openedHints: 0,
         elapsedTime: 0,
-        existed: false
+        existed: false,
+        status: Status.PLAYING
       }
       break;
     case 'setGameState':

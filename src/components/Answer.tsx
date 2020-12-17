@@ -126,7 +126,7 @@ export const Answer = ({ answerType, question }: { answerType: string, question?
 
     return (
         <React.Fragment>
-            {answerType !== AnswerType.NEXT && <TitleBar>Opdracht</TitleBar>}
+            {answerType !== AnswerType.NEXT && answerType !== AnswerType.DEADEND && <TitleBar>Opdracht</TitleBar>}
 
             <div className={classes.answerBox}>
                 {question !== null && <h2>{question}</h2>}

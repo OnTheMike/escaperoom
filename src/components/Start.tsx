@@ -6,19 +6,19 @@ import Button from './Button';
 import TextArea from './TextArea';
 import TitleBar from './TitleBar';
 
-const useStyles = createUseStyles((theme:any) => ({
+const useStyles = createUseStyles((theme: any) => ({
     answer: {
         marginLeft: theme.marginLeft,
         marginTop: theme.marginTop + 20,
         fontSize: theme.fontSize
     },
     input: {
-    borderRadius: 15,
-    fontSize: 25,
-    marginTop: 10,
-    height: 40,
-    marginRight: 20,
-    paddingLeft: 10
+        borderRadius: 15,
+        fontSize: 25,
+        marginTop: 10,
+        height: 40,
+        marginRight: 20,
+        paddingLeft: 10
     }
 }))
 
@@ -27,13 +27,13 @@ export const Start = () => {
     const { state, dispatch } = useGameContext();
     const classes = useStyles(useTheme());
 
-    const onNameInput = (event:any) => {
+    const onNameInput = (event: any) => {
         setName(event.target.value);
     }
 
-    const onKeyDown = (event:any) => {
+    const onKeyDown = (event: any) => {
         console.log(event.key);
-        if(event.key==="Enter")
+        if (event.key === "Enter")
             startGame();
     }
 
@@ -49,10 +49,11 @@ export const Start = () => {
 
     return (
         <React.Fragment>
-        <div className={classes.answer}>Kies een naam: <input className={classes.input} onChange={(e: any) => setName(e.target.value)} onKeyDown={onKeyDown} /><Button onClick={() => startGame()}>Start spel</Button></div>
-        <TextArea title="Uitleg" puzzleId="uitleg" />
+            <div className={classes.answer}>Kies een naam: <input className={classes.input} onChange={(e: any) => setName(e.target.value)} onKeyDown={onKeyDown} /><Button onClick={() => startGame()}>Start spel</Button></div>
+            <TextArea title="Uitleg" puzzleId="uitleg" />
+            <TextArea title="Donatie" puzzleId="donation" />
         </React.Fragment>
-         )
+    )
 }
 
 export default Start;

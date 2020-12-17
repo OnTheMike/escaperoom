@@ -36,11 +36,13 @@ const Puzzle = () => {
 
     useEffect(() => {
         (async () => {
-            if ((state.puzzleId !== puzzleData.puzzleId) && (!((state.puzzleId === "start") && (state.existing)))) {
+            if ((state.puzzleId !== puzzleData.puzzleId) && (puzzleData.puzzleId!=="-1") && (!((state.puzzleId === "start") && (state.existing)))) {
                 setLoading(true);
                 const newPuzzleData = await engine.useFetchPuzzle(state.puzzleId);
                 setData(newPuzzleData);
 
+                console.log('trigger view');
+                console.log(JSON.stringify(newPuzzleData));
                 //@ts-ignore
                 gtag('event', 'page_view', {
                     page_title: newPuzzleData.title
