@@ -26,8 +26,8 @@ const useStyles = createUseStyles((theme:any) => ({
     blurred:
     {
         extend: 'hint',
-        filter: `blur(3px)`,
-        '-webkit-filter': 'blur(3px)'
+        filter: `blur(6px)`,
+        '-webkit-filter': 'blur(6px)'
     },
     hintContainer: {
         clear:'both'
