@@ -33,7 +33,7 @@ const useStyles = createUseStyles((theme: any)=> ({
             backgroundImage: `url('/images/rome/perkament.jpg')`
         },
         '& p': {
-            width:560,
+            //width:560,
             marginBottom: 20
         },
         fontSize: theme.fontSize

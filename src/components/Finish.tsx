@@ -53,7 +53,7 @@ const Finish = () => {
             <div className={classes.certificate}>
             <div>Gebruikte tijd: <span className={classes.valueSpan}>{elapsedTime}</span></div>
             <div>Gebruikte hints: <span className={classes.valueSpan}>{gameState.hints}</span></div>
-            <div>Foutieve antwoorden: <span className={classes.valueSpan}>{gameState.wrongAnswers}</span></div>
+            <div>Foute antwoorden: <span className={classes.valueSpan}>{gameState.wrongAnswers}</span></div>
             </div>
         </div>
         <TextArea title="Donatie" puzzleId="donation" />

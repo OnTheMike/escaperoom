@@ -21,7 +21,8 @@ const useStyles = createUseStyles((theme: any) => ({
     // },
     textContainer: {
         marginLeft: theme.marginLeft,
-        marginTop: theme.marginTop
+        marginTop: theme.marginTop,
+        marginRight: theme.marginLeft
     },
     header: {
         marginBottom: 15
