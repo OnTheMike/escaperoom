@@ -18,10 +18,22 @@ const useStyles = createUseStyles((theme: any)=> ({
     textBox:{
         '& blockquote':{
             fontFamily: theme.fontFamily,
-            fontSize: 30
+            fontSize: 30,
+            paddingTop: 15,
+            paddingLeft: 15,
+            paddingRight: 15,
+            paddingBottom: 5,
+            marginTop:30,
+            marginBottom:30,
+            width:560,
+            height: 380,
+            textAlign: 'center',
+            display:'table-cell',
+            verticalAlign: 'middle',
+            backgroundImage: `url('/images/rome/perkament.jpg')`
         },
         '& p': {
-            width:600,
+            width:560,
             marginBottom: 20
         },
         fontSize: theme.fontSize

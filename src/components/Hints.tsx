@@ -40,11 +40,11 @@ export const Hints = ({ source }: HintsProps) => {
     const {state, dispatch}=useGameContext();
 
     const openHint = (event: React.MouseEvent<HTMLElement>) => {
-        event.preventDefault();
-
+        
         //only open the hint if the previous one is already opened
         if (event.currentTarget.dataset.key && (+event.currentTarget.dataset.key) - state.openedHints === 1) {
             //TODO: register opening the hint
+            event.preventDefault();
             engine.registerHint(state.playerId, state.openedHints+1);
             dispatch({type:'setOpenedHints',value:state.openedHints+1});
         }

@@ -5,10 +5,25 @@ import * as engine from '../services/engine';
 import { GameState } from '../shared/interfaces';
 import TextArea from './TextArea';
 
-const useStyles=createUseStyles((theme:any)=> ({
+const useStyles = createUseStyles((theme: any) => ({
     finishContainer: {
-        marginLeft: theme.marginLeft,
-        fontSize: 30
+        marginLeft: theme.marginLeft
+    },
+    certificate: {
+        fontFamily: theme.fontFamily,
+        fontSize: 30,
+        paddingTop: 15,
+        paddingLeft: 15,
+        paddingRight: 15,
+        paddingBottom: 5,
+        marginTop: 30,
+        marginBottom: 30,
+        width: 560,
+        height: 380,
+        textAlign: 'center',
+        display: 'table-cell',
+        verticalAlign: 'middle',
+        backgroundImage: `url('/images/rome/perkament.jpg')`
     },
     valueSpan: {
         fontFamily: theme.fontFamily
@@ -20,7 +35,7 @@ const Finish = () => {
     const [gameState, setGameState] = React.useState<GameState>({ playerId: "", elapsedTime: 0, puzzleId: "" });
     const [elapsedTime, setElapsedTime] = React.useState("");
 
-    const classes=useStyles(useTheme());
+    const classes = useStyles(useTheme());
 
     useEffect(() => {
         (async () => {
@@ -34,12 +49,14 @@ const Finish = () => {
 
 
     return <React.Fragment>
-    <div className={classes.finishContainer}>
-        <div>Gebruikte tijd: <span className={classes.valueSpan}>{elapsedTime}</span></div>
-        <div>Gebruikte hints: <span className={classes.valueSpan}>{gameState.hints}</span></div>
-        <div>Foutieve antwoorden: <span className={classes.valueSpan}>{gameState.wrongAnswers}</span></div>
-    </div>
-    <TextArea title="Donatie" puzzleId="donation" />
+        <div className={classes.finishContainer}>
+            <div className={classes.certificate}>
+            <div>Gebruikte tijd: <span className={classes.valueSpan}>{elapsedTime}</span></div>
+            <div>Gebruikte hints: <span className={classes.valueSpan}>{gameState.hints}</span></div>
+            <div>Foutieve antwoorden: <span className={classes.valueSpan}>{gameState.wrongAnswers}</span></div>
+            </div>
+        </div>
+        <TextArea title="Donatie" puzzleId="donation" />
     </React.Fragment>
 }
 
