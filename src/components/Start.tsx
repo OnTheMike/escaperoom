@@ -50,6 +50,7 @@ export const Start = () => {
     return (
         <React.Fragment>
             <TextArea title="Uitleg" puzzleId="uitleg" />
+            <TitleBar>Start spel</TitleBar>
             <div className={classes.answer}>Kies een naam: <input className={classes.input} onChange={(e: any) => setName(e.target.value)} onKeyDown={onKeyDown} /><Button onClick={() => startGame()}>Start spel</Button></div>
             <TextArea title="Donatie" puzzleId="donation" />
         </React.Fragment>
