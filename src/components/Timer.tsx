@@ -52,8 +52,7 @@ export const Timer = () => {
 
     useEffect(() => {
         //when state is updated reset time
-        //console.log('setting serverTime and active');
-        //console.log(state.status);
+
         setServerTime(state.elapsedTime);
         setActive(state.status === Status.PLAYING);
     }, [state]);
@@ -69,7 +68,7 @@ export const Timer = () => {
             if (serverTime > -1) {
                 //console.log(`${time}- ${serverTime} = ${time - serverTime}`);
                 // if (time - serverTime < 10) 
-                if (serverTime !== previousServerTime)
+                if (serverTime !== previousServerTime || serverTime===0)
                     setTime(serverTime);
                 else
                     setTime(time + 1);

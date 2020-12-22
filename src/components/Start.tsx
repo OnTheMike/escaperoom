@@ -43,7 +43,7 @@ export const Start = () => {
         const result = await engine.startGame(state.playerId, name);
 
         if (result && result.nextPuzzleId) {
-            dispatch({type:'setElapsedTime',value: 0});
+            dispatch({ type: 'setElapsedTime', value: 0 });
             dispatch({ type: 'setPuzzleId', value: result.nextPuzzleId });
         }
     }
