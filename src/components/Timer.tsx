@@ -52,7 +52,7 @@ export const Timer = () => {
 
     useEffect(() => {
         window.onbeforeunload = () => {
-            if (state.puzzleId != "start")
+            if (state.status===Status.PLAYING && state.puzzleId !== "start")
                 engine.pauseGame(state.playerId).then(() => {
                     //game paused
                 });
