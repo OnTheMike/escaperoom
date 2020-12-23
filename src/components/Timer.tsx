@@ -51,6 +51,14 @@ export const Timer = () => {
     }
 
     useEffect(() => {
+        window.onbeforeunload = () => {
+            engine.pauseGame(state.playerId).then(() => {
+                //game paused
+            });
+        };
+    }, [])
+
+    useEffect(() => {
         //when state is updated reset time
 
         setServerTime(state.elapsedTime);
@@ -60,15 +68,15 @@ export const Timer = () => {
     useEffect(() => {
         const timer = setInterval(() => {
             if (!active) {
-                if(time===0)
+                if (time === 0)
                     setTime(serverTime);
                 return;
             }
-            
+
             if (serverTime > -1) {
                 //console.log(`${time}- ${serverTime} = ${time - serverTime}`);
                 // if (time - serverTime < 10) 
-                if (serverTime !== previousServerTime || serverTime===0)
+                if (serverTime !== previousServerTime || serverTime === 0)
                     setTime(serverTime);
                 else
                     setTime(time + 1);
