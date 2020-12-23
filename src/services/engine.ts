@@ -42,6 +42,7 @@ const GAME_STATE=gql`mutation GameState($playerId:String!) {
         playerId,
         puzzleId,
         elapsedTime,
+        name,
         openedHints,
         hints,
         wrongAnswers,

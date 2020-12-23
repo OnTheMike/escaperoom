@@ -14,6 +14,7 @@ const GameStart = React.lazy(() => import('./Start'));
 const Finish = React.lazy(() => import('./Finish'));
 const Navigation = React.lazy(() => import('./Navigation'));
 
+
 const useStyles = createUseStyles((theme: any) => ({
     // title:{
     //     marginLeft: theme.marginLeft,

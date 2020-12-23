@@ -15,7 +15,8 @@ export interface NavigationItem {
 
 export interface GameState {
     playerId: string;
-	puzzleId: string;
+    puzzleId: string;
+    name?: string;
 	status?: string;
 	openedHints?: number;
 	hints?: number;

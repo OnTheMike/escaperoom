@@ -4,10 +4,12 @@ import { useGameContext } from '../GameContext';
 import * as engine from '../services/engine';
 import { GameState } from '../shared/interfaces';
 import TextArea from './TextArea';
+import Share from './Share';
 
 const useStyles = createUseStyles((theme: any) => ({
     finishContainer: {
-        marginLeft: theme.marginLeft
+        marginLeft: theme.marginLeft,
+        marginTop: 20
     },
     certificate: {
         fontFamily: theme.fontFamily,
@@ -27,6 +29,11 @@ const useStyles = createUseStyles((theme: any) => ({
     },
     valueSpan: {
         fontFamily: theme.fontFamily
+    },
+    playerName:
+    {
+        fontSize: 45,
+        marginBottom: 30
     }
 }));
 
@@ -49,8 +56,10 @@ const Finish = () => {
 
 
     return <React.Fragment>
+        <Share title={`Ik heb "De Romeinse koerier" uitgespeeld in ${elapsedTime}!`}/>
         <div className={classes.finishContainer}>
             <div className={classes.certificate}>
+                <div className={classes.playerName} >{gameState.name}</div>
             <div>Gebruikte tijd: <span className={classes.valueSpan}>{elapsedTime}</span></div>
             <div>Gebruikte hints: <span className={classes.valueSpan}>{gameState.hints}</span></div>
             <div>Foute antwoorden: <span className={classes.valueSpan}>{gameState.wrongAnswers}</span></div>
