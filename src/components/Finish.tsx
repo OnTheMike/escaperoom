@@ -9,7 +9,7 @@ import Share from './Share';
 const useStyles = createUseStyles((theme: any) => ({
     finishContainer: {
         marginLeft: theme.marginLeft,
-        marginTop: 20
+        marginBottom: 20
     },
     certificate: {
         fontFamily: theme.fontFamily,
@@ -56,7 +56,6 @@ const Finish = () => {
 
 
     return <React.Fragment>
-        <Share title={`Ik heb "De Romeinse koerier" uitgespeeld in ${elapsedTime}!`}/>
         <div className={classes.finishContainer}>
             <div className={classes.certificate}>
                 <div className={classes.playerName} >{gameState.name}</div>
@@ -65,6 +64,7 @@ const Finish = () => {
             <div>Foute antwoorden: <span className={classes.valueSpan}>{gameState.wrongAnswers}</span></div>
             </div>
         </div>
+        <Share title={`Ik heb "De Romeinse koerier" uitgespeeld in ${elapsedTime}!`}/>
         <TextArea title="Donatie" puzzleId="donation" />
     </React.Fragment>
 }
