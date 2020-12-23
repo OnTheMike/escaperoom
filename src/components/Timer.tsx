@@ -52,15 +52,15 @@ export const Timer = () => {
 
     useEffect(() => {
         window.onbeforeunload = () => {
-            engine.pauseGame(state.playerId).then(() => {
-                //game paused
-            });
+            if (state.puzzleId != "start")
+                engine.pauseGame(state.playerId).then(() => {
+                    //game paused
+                });
         };
     }, [])
 
     useEffect(() => {
         //when state is updated reset time
-
         setServerTime(state.elapsedTime);
         setActive(state.status === Status.PLAYING);
     }, [state]);
