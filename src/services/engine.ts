@@ -33,7 +33,9 @@ const FETCH_PUZZLE=gql`query GetPuzzle($gameId: String!, $puzzleId: String!){
       }}`;
 
 const REGISTER_HINT=gql`mutation RegisterHint($gameId: String!,$playerId:String!, $openedHints:Int!) {
-    registerHint(gameId: $gameId, playerId: $playerId, openedHints: $openedHints)
+    registerHint(gameId: $gameId, playerId: $playerId, openedHints: $openedHints){
+        playerId
+    }
   }
 `;
 
