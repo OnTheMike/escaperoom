@@ -68,7 +68,7 @@ const CONTINUE_GAME=gql`mutation ContinueGame($playerId:String!) {
 
 const client = new ApolloClient({link: createHttpLink({
         uri: "https://5c632nyibbbtrl52o2euamy2rq.appsync-api.eu-west-1.amazonaws.com/graphql",
-        headers: { 'x-api-key': 'da2-m2iydcopuzffzpd5izlw4exh3e' },
+        headers: { 'x-api-key': 'da2-rzaq4mpcdbhrhbryu2j5ucpnaa' },
         useGETForQueries: true}),
     cache: new InMemoryCache()
 });
